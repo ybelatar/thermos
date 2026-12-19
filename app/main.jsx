@@ -27,6 +27,7 @@ import {
   Menu,
   Undo2,
   ArrowLeft,
+  MapPin,
 } from "lucide-react";
 import {
   day,
@@ -41,6 +42,7 @@ import {
 } from "./model";
 import Chart from "./Chart";
 import Overview from "./Overview";
+import Fleet from "./Fleet";
 import "./style.css";
 import "./calme.css";
 import { loadWorkspace, writeValue, remoteState } from "./api";
@@ -53,7 +55,7 @@ const modules = [
     ["overview", "invoices", "late", "alerts", "warranty"],
   ],
   ["Clients", Users, "Lise", ["customers", "contracts", "quotes"]],
-  ["Interventions", Van, "Gaspard", ["planning", "equipment"]],
+  ["Interventions", Van, "Gaspard", ["planning", "map", "equipment"]],
   ["Équipes", BriefcaseBusiness, "Maud", ["team", "techs"]],
   ["Messages", Inbox, "Elie", ["messages", "sav", "billing"]],
 ];
@@ -684,7 +686,16 @@ function App({ data, state: initial }) {
                   <Overview rows={local.invoices} show={show} />
                 </>
               )}
-              <Records key={tab + site} {...{ tab, rows, show, go, review }} />
+              {tab === "map" ? (
+                <Fleet
+                  rows={local.planning}
+                  team={data.team}
+                  site={site}
+                  show={show}
+                />
+              ) : (
+                <Records key={tab + site} {...{ tab, rows, show, go, review }} />
+              )}
             </div>
           )}
         </main>
@@ -805,13 +816,14 @@ function Panel({
           {[
             ["invoices", FileText, "Finance"],
             ["quotes", Mail, "Clients"],
+            ["map", MapPin, "Interventions"],
           ].map(([k, I, from]) => (
             <button className="link" key={k} onClick={() => go(k)}>
               <I />
               <span>
                 {titles[k]}
                 <small>
-                  {from} · {count(local[k].length)}
+                  {from} · {count((local[k] || local.planning).length)}
                 </small>
               </span>
               <ChevronRight />

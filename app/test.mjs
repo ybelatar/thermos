@@ -105,7 +105,10 @@ if (!process.env.PHONE_ONLY) {
     await p.locator("nav").getByText(section, { exact: true }).click();
     for (const b of await p.locator(".tabs .dataTab").all()) {
       await b.click();
-      await find(".item").click();
+      if ((await b.textContent()) === "Carte") {
+        assert.equal(await p.locator(".pane").count(), 2);
+        await find(".crew .job").click();
+      } else await find(".item").click();
       await escape();
     }
   }

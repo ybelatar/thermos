@@ -30,6 +30,7 @@ export const titles = {
   contracts: "Contrats",
   quotes: "Devis ouverts",
   planning: "Planning",
+  map: "Carte",
   equipment: "Équipements",
   team: "Annuaire",
   techs: "Techniciens",
