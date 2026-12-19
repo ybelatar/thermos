@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thermos · AI workflow</title>
+<!-- Source of docs/ai-workflow.png. Render: google-chrome --headless=new --force-device-scale-factor=2 --hide-scrollbars --window-size=1600,1460 --screenshot=out.png docs/ai-workflow.html, then crop to 3200x2600. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+* { box-sizing: border-box; margin: 0; }
+html, body { background: #101c2b; }
+body { width: 1600px; font-family: 'Geist', system-ui, sans-serif; color: #fcfcfa; -webkit-font-smoothing: antialiased; }
+.canvas { width: 1600px; height: 1300px; padding: 48px 64px; background: #101c2b; display: flex; flex-direction: column; gap: 20px; }
+
+header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 6px; }
+.eyebrow { font-size: 16px; font-weight: 600; color: #f2a94e; margin-bottom: 10px; }
+h1 { font-size: 44px; font-weight: 600; letter-spacing: -1.3px; line-height: 1.05; }
+.w-ai { color: #f2a94e; } .w-rules { color: #93c9a0; } .w-people { color: #8fbbe0; }
+.legend { display: flex; gap: 18px; align-items: center; font-size: 14px; color: #c9d3de; padding-bottom: 6px; }
+.legend span { display: flex; align-items: center; gap: 8px; }
+
+.badge { font-style: normal; font-family: 'Geist Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; padding: 3px 7px; border-radius: 6px; color: #101c2b; white-space: nowrap; flex: none; }
+.b-ai { background: #f2a94e; } .b-rule { background: #93c9a0; } .b-code { background: #c9d3de; } .b-human { background: #8fbbe0; }
+.mono { font-family: 'Geist Mono', monospace; font-size: 12.5px; color: #c9d3de; }
+
+.panel { background: #142235; border: 1px solid #24364b; border-radius: 22px; padding: 22px 28px 24px; }
+.panel-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.num { width: 36px; height: 36px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; color: #101c2b; flex: none; }
+.panel-title { font-size: 22px; font-weight: 600; }
+.panel-sub { font-size: 14px; color: #8593a3; margin-top: 2px; }
+
+/* Bands */
+.band { display: flex; align-items: center; gap: 22px; border-radius: 14px; padding: 13px 18px; }
+.band-label { font-family: 'Geist Mono', monospace; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; flex: none; width: 150px; }
+.band-text { font-size: 14px; color: #c9d3de; line-height: 1.4; }
+.band-text b { color: #fcfcfa; font-weight: 600; }
+.brief { background: #1d2a3d; border: 1px solid #33475f; }
+.brief .band-label { color: #f2a94e; }
+.truth { background: #16302a; border: 1px solid #22453b; }
+.truth .band-label { color: #93c9a0; }
+.files { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.file { font-family: 'Geist Mono', monospace; font-size: 12px; padding: 4px 9px; border-radius: 8px; background: #101c2b; border: 1px solid #33475f; color: #fcfcfa; white-space: nowrap; }
+.truth .file { border-color: #2c5a4b; }
+
+/* Phase grid */
+.cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.phase { display: flex; flex-direction: column; }
+.phase-tag { display: flex; align-items: baseline; gap: 10px; font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+.phase-tag i { font-style: normal; font-family: 'Geist Mono', monospace; font-size: 12px; color: #8593a3; }
+
+.card { border-radius: 14px; padding: 12px 15px 13px; border: 1px solid #2a3d54; background: #17273a; }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
+.card h3 { font-size: 16.5px; font-weight: 600; line-height: 1.25; }
+.card p { font-size: 13.5px; color: #c9d3de; line-height: 1.38; }
+.agent { box-shadow: inset 3px 0 0 #f2a94e; }
+.agent.ci { box-shadow: inset 3px 0 0 #c9d3de; }
+.out { background: #101c2b; border-style: dashed; border-color: #3a5069; }
+.out h3 { font-size: 15px; }
+.gate { display: flex; gap: 10px; align-items: flex-start; background: #17273a; }
+.gate.code { border-color: #3a4d63; }
+.gate.human { border-color: #2f5577; background: #152c44; }
+.tick { width: 22px; height: 22px; border-radius: 11px; flex: none; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.tick svg { display: block; }
+.gate h4 { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.gate p { font-size: 13px; color: #c9d3de; line-height: 1.35; margin-top: 2px; }
+.gate + .gate { margin-top: 8px; }
+
+.v { position: relative; height: 22px; flex: none; }
+.v::before { content: ""; position: absolute; left: 50%; top: 2px; bottom: 7px; width: 2px; margin-left: -1px; background: #4a6380; }
+.v::after { content: ""; position: absolute; left: 50%; bottom: 1px; margin-left: -6px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid #4a6380; }
+.v.up::after { bottom: auto; top: 1px; border-top: none; border-bottom: 8px solid #3f7a63; }
+.v.up::before { top: 7px; bottom: 2px; background: #3f7a63; }
+.v.brief-arrow::before { background: #5a6f88; }
+.v.brief-arrow::after { border-top-color: #5a6f88; }
+.v.none::before, .v.none::after { display: none; }
+.v.grow { flex: 1; min-height: 22px; }
+
+/* Runtime row */
+.flow { display: flex; align-items: stretch; gap: 0; }
+.step { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.step.wide { flex: 1.9; }
+.step .card { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.step .card-top { margin-bottom: 0; }
+.arrow-h { width: 30px; flex: none; position: relative; }
+.arrow-h::before { content: ""; position: absolute; top: 50%; left: 4px; right: 8px; height: 2px; margin-top: -1px; background: #4a6380; }
+.arrow-h::after { content: ""; position: absolute; top: 50%; right: 2px; margin-top: -6px; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 8px solid #4a6380; }
+.rule { box-shadow: inset 3px 0 0 #93c9a0; }
+.human-card { box-shadow: inset 3px 0 0 #8fbbe0; background: #152c44; border-color: #2f5577; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.chip { font-size: 12.5px; font-weight: 600; padding: 4px 9px; border-radius: 8px; border: 1px solid; }
+.ch-o { color: #f2a94e; background: #33291a; border-color: #4a3b22; }
+.ch-b { color: #8fbbe0; background: #152c44; border-color: #21405f; }
+.ch-g { color: #93c9a0; background: #16302a; border-color: #22453b; }
+.ch-n { color: #fcfcfa; background: #1d2f45; border-color: #2a3d54; }
+
+footer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.why { border-radius: 16px; padding: 15px 20px; border: 1px solid; }
+.why .k { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+.why h4 { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+.why p { font-size: 13.5px; line-height: 1.4; color: #c9d3de; }
+.why.g { background: #16302a; border-color: #22453b; } .why.g .k { color: #93c9a0; }
+.why.b { background: #152c44; border-color: #21405f; } .why.b .k { color: #8fbbe0; }
+.why.o { background: #33291a; border-color: #4a3b22; } .why.o .k { color: #f2a94e; }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+<header>
+<div>
+<p class="eyebrow">Thermos · AI workflow and product architecture</p>
+<h1><span class="w-ai">AI</span> built it. <span class="w-rules">Rules</span> run it. <span class="w-people">People</span> approve it.</h1>
+</div>
+<div class="legend">
+<span><i class="badge b-ai">AI</i>AI tool</span>
+<span><i class="badge b-code">Code</i>scripts and tests</span>
+<span><i class="badge b-rule">Rules</i>deterministic</span>
+<span><i class="badge b-human">Human</i>a person decides</span>
+</div>
+</header>
+
+<section class="panel">
+<div class="panel-head"><div class="num" style="background:#f2a94e">1</div><div><p class="panel-title">How we build with AI</p><p class="panel-sub">Three AI tools, each with one job. Every output has to pass a check before it counts.</p></div></div>
+
+<div class="band brief">
+<p class="band-label">Shared brief</p>
+<p class="band-text"><b>The coding agents start from the same house rules:</b> real Brévane exports only, no fake data, no localhost demo.</p>
+<div class="files"><span class="file">AGENTS.md</span><span class="file">CLAUDE.md → AGENTS.md</span><span class="file">domain primer</span><span class="file">data explorer</span><span class="file">cloud deploy</span><span class="file">demo craft</span></div>
+</div>
+
+<div class="cols">
+<div class="v none"></div><div class="v brief-arrow"></div><div class="v brief-arrow"></div><div class="v none"></div>
+</div>
+
+<div class="cols">
+<div class="phase">
+<p class="phase-tag"><i>01</i>Design</p>
+<div class="card agent"><div class="card-top"><h3>Claude Design</h3><i class="badge b-ai">AI</i></div><p>Explores four screen directions on a design canvas, filled with real figures from the export</p></div>
+<div class="v"></div>
+<div class="card out"><h3>Calme mockups</h3><p class="mono">design/*.dc.html</p></div>
+<div class="v grow"></div>
+<div class="card gate human"><div class="tick" style="background:#8fbbe0"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5 L5 9 L10 3" fill="none" stroke="#101c2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h4>The team keeps direction D</h4><p>A, B and C are dropped</p></div></div>
+</div>
+
+<div class="phase">
+<p class="phase-tag"><i>02</i>Build</p>
+<div class="card agent"><div class="card-top"><h3>Codex</h3><i class="badge b-ai">AI</i></div><p>Builds the React workspace, the read-only PostgreSQL API and the release workflow</p></div>
+<div class="v"></div>
+<div class="card out"><h3>App, API and CI</h3><p class="mono">app/ · backend/ · deploy/</p></div>
+<div class="v grow"></div>
+<div class="card gate code"><div class="tick" style="background:#c9d3de"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5 L5 9 L10 3" fill="none" stroke="#101c2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h4>Browser and API tests</h4><p>Playwright desktop and mobile · API and database</p></div></div>
+<div class="card gate human"><div class="tick" style="background:#8fbbe0"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5 L5 9 L10 3" fill="none" stroke="#101c2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h4>Pull request reviewed and merged</h4></div></div>
+</div>
+
+<div class="phase">
+<p class="phase-tag"><i>03</i>Pitch</p>
+<div class="card agent"><div class="card-top"><h3>Claude Code</h3><i class="badge b-ai">AI</i></div><p>Rebuilds the deck and checks each figure against the audit and the README</p></div>
+<div class="v"></div>
+<div class="card out"><h3>12-slide pitch</h3><p class="mono">each slide cites its source</p></div>
+<div class="v grow"></div>
+<div class="card gate human"><div class="tick" style="background:#8fbbe0"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5 L5 9 L10 3" fill="none" stroke="#101c2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h4>Doubtful figures go to the team</h4><p>flagged, never smoothed over on a slide</p></div></div>
+</div>
+
+<div class="phase">
+<p class="phase-tag"><i>04</i>Ship</p>
+<div class="card agent ci"><div class="card-top"><h3>GitHub Actions</h3><i class="badge b-code">Code</i></div><p>Builds one Docker image and runs every test against it</p></div>
+<div class="v"></div>
+<div class="card out"><h3>Docker and Caddy on a VPS</h3><p class="mono">deploy waits for the verify job</p></div>
+<div class="v grow"></div>
+<div class="card gate code"><div class="tick" style="background:#c9d3de"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6.5 L5 9 L10 3" fill="none" stroke="#101c2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h4>Live check after deploy</h4><p>public site and API</p></div></div>
+</div>
+</div>
+
+<div class="cols">
+<div class="v up"></div><div class="v up"></div><div class="v up"></div><div class="v none"></div>
+</div>
+
+<div class="band truth">
+<p class="band-label">Source of truth</p>
+<p class="band-text"><b>48 raw French files.</b> The audit scripts and SQL checks make every figure traceable to a source row.</p>
+<div class="files"><span class="file">audit/analyze.py</span><span class="file">analysis/figures/</span><span class="file">verify.sql · file digests</span><span class="file">reconcile.sql · every row mapped</span></div>
+</div>
+</section>
+
+<section class="panel">
+<div class="panel-head"><div class="num" style="background:#93c9a0">2</div><div><p class="panel-title">How the product runs</p><p class="panel-sub">No model call at runtime. Rules prepare the work, a person signs off.</p></div></div>
+<div class="flow">
+<div class="step"><div class="card"><h3>Brévane export</h3><p>1 December 2026 · Paris and Lyon files, as delivered</p></div></div>
+<div class="arrow-h"></div>
+<div class="step"><div class="card"><div class="card-top"><h3>Integrity gate</h3><i class="badge b-code">Code</i></div><p>File digests · every row mapped</p></div></div>
+<div class="arrow-h"></div>
+<div class="step"><div class="card"><div class="card-top"><h3>Read-only API</h3><i class="badge b-code">Code</i></div><p>PostgreSQL · <span class="mono">/api/v1</span></p></div></div>
+<div class="arrow-h"></div>
+<div class="step wide"><div class="card rule"><div class="card-top"><h3>Five rule-based agents</h3><i class="badge b-rule">Rules</i></div><p>Checks and French template drafts · disputed invoices kept out of reminders</p><div class="chips"><span class="chip ch-o">Octave</span><span class="chip ch-b">Lise</span><span class="chip ch-g">Gaspard</span><span class="chip ch-n">Maud</span><span class="chip ch-n">Elie</span></div></div></div>
+<div class="arrow-h"></div>
+<div class="step"><div class="card"><h3>Calme workspace</h3><p>À décider · À valider · Confié aux agents</p></div></div>
+<div class="arrow-h"></div>
+<div class="step"><div class="card human-card"><div class="card-top"><h3>A person reviews</h3><i class="badge b-human">Human</i></div><p>Approve, edit or flag · nothing leaves the browser</p></div></div>
+</div>
+</section>
+
+<footer>
+<div class="why g"><p class="k">Why no model at runtime</p><h4>Nothing invented in front of a customer</h4><p>Brévane is preparing a court safeguard plan. Every amount in a reminder or alert comes from a source row.</p></div>
+<div class="why b"><p class="k">How we keep AI honest</p><h4>Every AI output meets a check</h4><p>Tests for the app, the audit for the numbers, the team for the decisions. A doubtful figure is flagged, not hidden.</p></div>
+<div class="why o"><p class="k">How we ship</p><h4>We deploy what we tested</h4><p>GitHub Actions deploys only after the verify job passes, then checks the live site and API.</p></div>
+</footer>
+
+</div>
+</body>
+</html>

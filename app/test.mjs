@@ -74,6 +74,14 @@ if (!process.env.PHONE_ONLY) {
   const balances = async () =>
     (await find(".balances").textContent()).replace(/\s/g, "");
   assert.match(await balances(), /3440530.*1935922/);
+  assert.match(
+    (await find(".aging").textContent()).replace(/\s/g, ""),
+    /1504609.*714823.*692factures/,
+  );
+  await find(".debtors .link").click();
+  await find("article .link").click();
+  await click("Fiche client");
+  await escape();
   await click("Paris");
   assert.match(await balances(), /2754877.*1515222/);
   await click("Lyon");
@@ -97,7 +105,10 @@ if (!process.env.PHONE_ONLY) {
     await p.locator("nav").getByText(section, { exact: true }).click();
     for (const b of await p.locator(".tabs .dataTab").all()) {
       await b.click();
-      await find(".item").click();
+      if ((await b.textContent()) === "Carte") {
+        assert.equal(await p.locator(".pane").count(), 2);
+        await find(".crew .job").click();
+      } else await find(".item").click();
       await escape();
     }
   }
@@ -141,6 +152,13 @@ await p.locator("dialog").getByText("Interventions", { exact: true }).tap();
 await p.getByLabel("Vue", { exact: true }).selectOption("planning");
 await find(".item").tap();
 await click("Voir le technicien");
+await escape();
+await find(".mobile").tap();
+await p.locator("dialog .link", { hasText: "Devis ouverts" }).tap();
+await find(".item").tap();
+await click("Fiche client");
+await p.locator("dialog .link", { hasText: "Devis ouverts (" }).tap();
+await find("article .link").tap();
 await escape();
 assert.deepEqual(errors, []);
 console.log("PASS");

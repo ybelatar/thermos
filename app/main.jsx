@@ -27,6 +27,7 @@ import {
   Menu,
   Undo2,
   ArrowLeft,
+  MapPin,
 } from "lucide-react";
 import {
   day,
@@ -37,9 +38,11 @@ import {
   columns,
   fields,
   titles,
-  prepare,
+  end,
 } from "./model";
 import Chart from "./Chart";
+import Overview from "./Overview";
+import Fleet from "./Fleet";
 import "./style.css";
 import "./calme.css";
 import { loadWorkspace, writeValue, remoteState } from "./api";
@@ -52,7 +55,7 @@ const modules = [
     ["overview", "invoices", "late", "alerts", "warranty"],
   ],
   ["Clients", Users, "Lise", ["customers", "contracts", "quotes"]],
-  ["Interventions", Van, "Gaspard", ["planning", "equipment"]],
+  ["Interventions", Van, "Gaspard", ["planning", "map", "equipment"]],
   ["Équipes", BriefcaseBusiness, "Maud", ["team", "techs"]],
   ["Messages", Inbox, "Elie", ["messages", "sav", "billing"]],
 ];
@@ -483,11 +486,13 @@ function App({ data, state: initial }) {
   const rows = useMemo(
     () =>
       tab === "overview"
-        ? [...local.invoices].sort(
-            (a, b) =>
-              (b.paid || b.issued).localeCompare(a.paid || a.issued) ||
-              b.amount - a.amount,
-          )
+        ? local.invoices
+            .filter((r) => r.issued <= end)
+            .sort(
+              (a, b) =>
+                (b.paid || b.issued).localeCompare(a.paid || a.issued) ||
+                b.amount - a.amount,
+            )
         : local[tab],
     [tab, local],
   );
@@ -676,9 +681,21 @@ function App({ data, state: initial }) {
           ) : (
             <div className="inner">
               {tab === "overview" && (
-                <Chart rows={local.invoices} show={show} />
+                <>
+                  <Chart rows={local.invoices} show={show} />
+                  <Overview rows={local.invoices} show={show} />
+                </>
               )}
-              <Records key={tab + site} {...{ tab, rows, show, go, review }} />
+              {tab === "map" ? (
+                <Fleet
+                  rows={local.planning}
+                  team={data.team}
+                  site={site}
+                  show={show}
+                />
+              ) : (
+                <Records key={tab + site} {...{ tab, rows, show, go, review }} />
+              )}
             </div>
           )}
         </main>
@@ -786,14 +803,34 @@ function Panel({
           <X />
         </button>
       </div>
-      {mode === "nav" &&
-        modules.map(([t, I, , links]) => (
-          <button className="link" key={t} onClick={() => go(links[0], 0)}>
-            <I />
-            {t}
-            <ChevronRight />
-          </button>
-        ))}
+      {mode === "nav" && (
+        <>
+          {modules.map(([t, I, , links]) => (
+            <button className="link" key={t} onClick={() => go(links[0], 0)}>
+              <I />
+              <span>{t}</span>
+              <ChevronRight />
+            </button>
+          ))}
+          <h2>Accès directs</h2>
+          {[
+            ["invoices", FileText, "Finance"],
+            ["quotes", Mail, "Clients"],
+            ["map", MapPin, "Interventions"],
+          ].map(([k, I, from]) => (
+            <button className="link" key={k} onClick={() => go(k)}>
+              <I />
+              <span>
+                {titles[k]}
+                <small>
+                  {from} · {count((local[k] || local.planning).length)}
+                </small>
+              </span>
+              <ChevronRight />
+            </button>
+          ))}
+        </>
+      )}
       {mode === "profile" && (
         <>
           <h2>Historique</h2>
@@ -948,18 +985,20 @@ function Panel({
             </button>
           )}
           {r.key === "customers" &&
-            ["invoices", "contracts", "equipment", "planning"].map((k) => {
-              const a = data[k].filter((x) => x.client === r.id);
-              return a.length ? (
-                <button
-                  key={k}
-                  className="link"
-                  onClick={() => show({ rows: a, title: titles[k] })}
-                >
-                  {titles[k]} ({a.length})<ChevronRight />
-                </button>
-              ) : null;
-            })}
+            ["invoices", "quotes", "contracts", "equipment", "planning"].map(
+              (k) => {
+                const a = data[k].filter((x) => x.client === r.id);
+                return a.length ? (
+                  <button
+                    key={k}
+                    className="link"
+                    onClick={() => show({ rows: a, title: titles[k] })}
+                  >
+                    {titles[k]} ({a.length})<ChevronRight />
+                  </button>
+                ) : null;
+              },
+            )}
           {r.key === "alerts" && data.invoices.some((x) => x.id === r.id) && (
             <button
               className="link"
