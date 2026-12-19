@@ -1,81 +1,60 @@
-# Thermos — Brévane 2.0
+# Thermos · Brévane
 
-> **One-line pitch:** *[Replace with 1 crisp sentence explaining what you built and why it matters for Brévane 2.0 / Kaoly.]*
+Thermos helps the Paris and Lyon teams check an invoice, prepare a follow-up or resolve a scheduling conflict using the synthetic Brévane export of 1 December 2026.
 
-| Field | Details |
-|---|---|
-| **Team Name** | `[Your Team Name]` |
-| **Builders (2)** | `[Teammate 1 — GitHub/LinkedIn]` · `[Teammate 2 — GitHub/LinkedIn]` |
-| **Live Frontend / App URL (1-Click Testable)** | **[https://your-live-app.example.com](https://your-live-app.example.com)** *(NO localhost!)* |
-| **Demo Link** | **[https://your-demo-link.example.com](https://your-demo-link.example.com)** *(Video / AI Video / Interactive HTML / Screenshots / Slideshow)* |
-| **AI Agent Orchestration Chart** | **Embedded in Section 5 below** *(+ uploaded separately on BuilderBase)* |
+The French interface follows [Calme](design/README.md). Each of the five departments opens on **À décider**. **À valider** holds editable drafts. **Confié aux agents** controls which rule-based checks appear first. No email, payment or operational change leaves the browser. Notes, approvals and review flags are local to the current browser and origin.
 
-> **Judge 1-Click Access:** *[Confirm "No login required" OR provide exact instant demo credentials / 1-click guest button instructions here.]*
+## Run locally
 
----
+Use Node 24, npm and Python 3. From the repository root run
 
-## 1. The Problem & Who This Is Built For
+```sh
+npm ci --prefix app
+npm run build --prefix app
+npm run preview --prefix app
+```
 
-- **Target Human User:** *[e.g., Lyon field technician in a van, Paris dispatcher, Brévane CEO under court safeguard, bakery customer, or Kaoly auditor.]*
-- **What We Discovered in Brévane's Data:** *[Share 2–4 concrete facts or contradictions you uncovered directly from Brévane's real files — citing exact tables, documents, or interviews.]*
-- **Why Current Tools Fail Them:** *[Explain why a traditional dashboard or generic chatbot wouldn't work under no-hire / no-fire constraints.]*
+Open the URL Vite prints or open `app/dist/Thermos.html` offline. Use `npm run dev --prefix app` for development. The first build regenerates the [audit](audit/README.md) and snapshot from the original exports. Run `npm test --prefix app` and `npm run test:api --prefix app` with Chrome installed. Set CHROME to a Chromium executable if needed.
 
----
+## Check a record
 
-## 2. What We Built — Brévane 2.0 in Action
+1. Open Finance and search for `FA2026-015281` with Ctrl+K or Cmd+K. Inspect the invoice, prepare a reminder and save the draft.
+2. Select Lyon and open Anomalies. Compare the technician's note with the original invoice and customer record before marking it reviewed.
+3. In Interventions, open Créneaux partagés and follow a job to its assigned technician. The active schedule runs from 1 to 5 December.
 
-*[Explain the core user loop in 3–5 concise bullets. Show how a real user goes from messy input → live AI action → verified business outcome.]*
+## Connect PostgreSQL
 
-1. **Step 1:** ...
-2. **Step 2:** ...
-3. **Step 3:** ...
+The [server](backend/server.js) serves the connected build and a read-only JSON API from one origin. See [production setup](deploy/README.md) and [database schema](app/database/README.md). After the local build above, export a server-only DATABASE_URL and run
 
----
+```sh
+npm ci --prefix backend
+node backend/derive.js
+npm test --prefix backend
+VITE_API_BASE_URL=/api/v1 npm run build --prefix app
+npm start --prefix backend
+```
 
-## 3. Live Proof & How to Test in 60 Seconds
+The connected build replaces the offline output. It excludes the snapshot and returns a retry screen if the database request fails. The application is intended only for the public synthetic case. It has no authentication or access control for real company data.
 
-Open **[Live App URL](https://your-live-app.example.com)** and try this exact 3-step live flow:
+## Reconcile the figures
 
-1. **Click / Try:** `[Exact button, French voice/text sample, or client/equipment ID from real Brévane data]`
-2. **Observe:** `[What runs live on real data — not hardcoded]`
-3. **Verify:** `[Where the judge sees real output, citations, or triggered action]`
+The [finance mockup](analysis/figures/finance.json) uses the export as delivered. All 41,324 invoices are included, with 13 future issue dates flagged. The 3,772 rows without payment total €3,440,530.47. Of those, €1,935,921.89 was due before 1 December. The app rounds the final total to €1,935,922. The [historical audit](audit/README.md) instead reconstructs 30 November, excluding later issues and reversing later payments. The receipts chart ends in November. The customer count is by source identifier, with no silent SIRET merge.
 
----
+The [original findings](analysis/ISSUES.md) and [audit calculations](audit/analyze.py) have different time windows and assumptions. Potential billing discrepancies and warranty opportunities need human review. They are never added to cash collected.
 
-## 4. Business Value & Bigger Vision
-
-- **Immediate Impact for Brévane 2.0:** *[How this saves time, recovers cash, cuts errors, or unlocks new revenue with the existing 150 staff — zero hiring, zero firing.]*
-- **Beyond Brévane (Kaoly / Real SMB Scale):** *[How this generalizes to thousands of traditional European SMBs.]*
-
----
-
-## 5. Mandatory AI Workflow Visual Flowchart (10 Points)
-
-*Required for scoring! Show HOW your team researched, designed, built, and verified this project with AI (models, swarms/orchestration, research pipeline, coding & QA loop). **No raw prompts needed** — clarity and engineering judgment win. See [`AI-WORKFLOW-FLOWCHART-EXAMPLE.md`](./templates/AI-WORKFLOW-FLOWCHART-EXAMPLE.md) for examples.*
+## How we used AI
 
 ```mermaid
 flowchart LR
-    A["1. Raw French Data<br/>48 Brévane files"] --> B["2. AI Discovery & Profiling<br/>[Models / Scripts / Subagents]"]
-    B --> C["3. Product & Schema Design<br/>[How you scoped the MVP]"]
-    C --> D["4a. Backend / Brain Pipeline<br/>[Coding Agent + Model]"]
-    C --> E["4b. Human-First Frontend<br/>[Coding Agent + Model]"]
-    D --> F["5. Live Verification & QA<br/>[Tests / Browser Check]"]
-    E --> F
-    F --> G["6. Cloud Deploy & Demo<br/>[Vercel / Railway / Demo]"]
+  A[Brévane exports and interviews] --> B[Audit scripts and data reconciliation]
+  C[Claude Design Calme screens] --> D[Codex React implementation]
+  B --> D
+  B --> E[PostgreSQL projections]
+  D --> F[Playwright desktop and mobile checks]
+  E --> G[API and database integration tests]
+  F --> H[GitHub Actions]
+  G --> H
+  H --> I[Docker and Caddy on VPS]
 ```
 
-*(You may replace the Mermaid block above with your own custom Mermaid diagram, SVG, or committed PNG/WebP diagram image.)*
-
-**Key AI Workflow Choices (3 bullets max):**
-- **Models & Roles:** *[Which model handled reasoning/architecture vs. fast French extraction vs. UI coding.]*
-- **Orchestration / Parallelism:** *[How the 2 teammates + AI agents divided work cleanly.]*
-- **Verification Loop:** *[How you caught hallucinations and verified real numbers against the raw CSV/JSONL files.]*
-
----
-
-## 6. Architecture, External APIs & Credits
-
-- **Hosted Infrastructure:** `[e.g., Vercel frontend + Railway FastAPI backend + DuckDB/Postgres]`
-- **External APIs / Web Data Used:** `[e.g., Open-Meteo weather, OpenStreetMap routing, WhatsApp/Twilio, Whisper/TTS — or "None"]`
-- **Sponsor Tools Used:** `[e.g., Fleuret, Adaption Labs, Needle, Sponsor VM]`
-- **Open-Source Credits:** `[List key libraries/skills used]`
+Planned production URL [brevane.ybelatar.com](https://brevane.ybelatar.com). See the [submission template](templates/SUBMISSION.md) for the separate hackathon entry. The UI uses Geist, Geist Mono and Lucide.

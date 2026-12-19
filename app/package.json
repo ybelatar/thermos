@@ -1,0 +1,31 @@
+{
+  "name": "thermos",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node test.mjs dist/Thermos.html",
+    "dev": "vite",
+    "build": "node build.mjs",
+    "preview": "vite preview",
+    "snapshot": "python3 ../audit/analyze.py > ../audit/results.txt && python3 snapshot.py",
+    "test:api": "node test-api.mjs",
+    "predev": "node prepare.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.4"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3"
+  },
+  "private": "true"
+}

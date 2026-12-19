@@ -1,0 +1,4 @@
+brevane.ybelatar.com {
+    encode gzip
+    reverse_proxy thermos:3000
+}

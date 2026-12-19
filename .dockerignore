@@ -1,0 +1,14 @@
+**
+!backend/
+backend/*
+!backend/package.json
+!backend/package-lock.json
+!backend/server.js
+!backend/workspace.sql
+!backend/audit.json
+!app/
+app/*
+!app/dist/
+!app/dist/**
+app/dist/snapshot.bin
+app/dist/Thermos.html
