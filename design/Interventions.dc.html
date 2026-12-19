@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Thermos · Interventions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F1F0EC}
+.n{font-family:'Geist Mono',monospace;font-variant-numeric:tabular-nums;letter-spacing:-0.03em}
+.nav{display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:7px;font-size:13.5px;color:#55544F;text-decoration:none}
+.nav:hover{background:rgba(24,24,27,.045)}
+.tab{position:relative;height:38px;padding:0 14px;font:inherit;font-size:13px;color:#71706B;border:0;background:none;cursor:pointer;border-radius:10px 10px 0 0;display:flex;align-items:center;gap:7px}
+.tab:hover{color:#18181B}
+.tab.on{background:#FCFCFA;color:#18181B;font-weight:500}
+.tab.on::before,.tab.on::after{content:"";position:absolute;bottom:0;width:10px;height:10px}
+.tab.on::before{left:-10px;background:radial-gradient(circle at 0 0,transparent 9.5px,#FCFCFA 10px)}
+.tab.on::after{right:-10px;background:radial-gradient(circle at 100% 0,transparent 9.5px,#FCFCFA 10px)}
+.cnt{min-width:18px;height:18px;padding:0 5px;border-radius:9px;font-size:11px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.seg{border:0;background:none;font:inherit;font-size:12.5px;height:28px;padding:0 10px;border-radius:6px;color:#71706B;cursor:pointer}
+.seg.on{background:#FCFCFA;color:#18181B;box-shadow:0 0 0 .5px rgba(24,24,27,.12),0 1px 2px rgba(24,24,27,.06)}
+.row{font:inherit;color:inherit;text-align:left;width:100%;border:0;background:none;cursor:pointer;border-radius:10px;padding:14px;display:flex;align-items:center;gap:14px}
+.row:hover{background:#F6F5F1}
+.btn{font:inherit;font-size:12.5px;height:30px;padding:0 12px;border-radius:7px;cursor:pointer;border:0;background:#EFEEEA;color:#18181B;white-space:nowrap}
+.btn:hover{background:#E6E5E0}
+.btn.p{background:#18181B;color:#FCFCFA}
+.sw{width:30px;height:18px;border-radius:9px;position:relative;flex:0 0 30px}
+.sw i{position:absolute;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t th,.t td{border-bottom:.5px solid rgba(24,24,27,.08);padding:0 10px;height:40px;font-size:13px;text-align:left;font-weight:400}
+.t thead th{height:32px;font-size:12px;color:#71706B}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.dt{display:flex;flex-direction:column;gap:28px}
+.t tfoot th,.t tfoot td{border-bottom:0}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:1080px;font-family:Geist,system-ui,sans-serif;color:#18181B;background:#F1F0EC;font-size:13.5px">
+
+<aside style="flex:0 0 236px;padding:14px 10px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:2px 6px 0 10px">
+    <div style="display:flex;align-items:center;gap:9px"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><defs><linearGradient id="k" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#6E9BC3"/><stop offset="1" stop-color="#D4862F"/></linearGradient></defs><circle cx="11" cy="11" r="8.5" fill="none" stroke="url(#k)" stroke-width="3"/><circle cx="11" cy="11" r="2.6" fill="#18181B"/></svg><strong style="font-size:14px;font-weight:600;letter-spacing:-0.01em">Thermos</strong></div>
+    <button aria-label="Replier la barre latérale" style="width:28px;height:28px;border:0;background:none;border-radius:6px;color:#71706B;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
+  </div>
+  <button style="font:inherit;display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:8px;border:0;background:#E8E7E2;color:#71706B;font-size:13px;cursor:pointer;margin:0 2px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Chercher ou demander<span class="n" style="margin-left:auto;font-size:11px">⌘K</span></button>
+  <nav aria-label="Départements" style="display:flex;flex-direction:column;gap:1px">
+    <a class="nav" href="Calme.dc.html"><span style="width:16px;height:16px;border-radius:50%;background:conic-gradient(#6E9BC3,#D4862F,#6E9BC3);display:flex;align-items:center;justify-content:center"><i style="width:6px;height:6px;border-radius:50%;background:#18181B"></i></span>Finance<span class="cnt n" style="margin-left:auto;background:#F4E3CF;color:#8A4B12">4</span></a>
+    <a class="nav" href="Clients.dc.html"><span style="width:16px;height:16px;display:flex;align-items:center"><i style="width:10px;height:10px;border-radius:50%;background:#6E9BC3"></i><i style="width:10px;height:10px;border-radius:50%;background:#A9C4DB;margin-left:-4px"></i></span>Clients<span class="cnt n" style="margin-left:auto;background:#E3ECF4;color:#2E4A63">14</span></a>
+    <a class="nav" href="Interventions.dc.html" style="background:#FCFCFA;color:#18181B;font-weight:500;box-shadow:0 0 0 .5px rgba(24,24,27,.1)"><span style="width:16px;height:16px;display:flex;align-items:center;justify-content:center"><i style="width:11px;height:11px;border-radius:3px;background:#8FA98B"></i></span>Interventions<span class="cnt n" style="margin-left:auto;background:#E4ECE2;color:#3E5A3A">{{nAct}}</span></a>
+    <a class="nav" href="Equipes.dc.html"><span style="width:16px;height:16px;display:flex;align-items:center;justify-content:center"><i style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid #B39DC2"></i></span>Équipes<span class="cnt n" style="margin-left:auto;background:#ECE5F1;color:#5A4668">2</span></a>
+    <a class="nav" href="Messages.dc.html"><span style="width:16px;height:16px;display:flex;align-items:center;justify-content:center"><i style="width:12px;height:8px;border-radius:4px;background:#C8A76B"></i></span>Messages<span class="cnt n" style="margin-left:auto;background:#F2EADB;color:#6B5320">5</span></a>
+  </nav>
+  <div style="margin-top:auto;padding:0 10px;font-size:11.5px;color:#A3A29C;line-height:1.5">Planning · appli terrain · bons papier Lyon<br>données au 01/12/2026</div>
+</aside>
+
+<main style="flex:999 1 900px;min-width:0;display:flex;flex-direction:column;padding:8px 10px 10px 0">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-left:10px">
+    <div role="tablist" aria-label="Interventions" style="display:flex;align-items:flex-end;gap:2px;flex-wrap:wrap">
+      <sc-for list="{{actTabs}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}">{{t.label}}<span class="cnt n" style="background:{{t.cb}};color:{{t.cf}}">{{t.n}}</span></button></sc-for>
+      <span style="width:1px;height:18px;background:rgba(24,24,27,.14);margin:0 10px 10px" aria-hidden="true"></span>
+      <sc-for list="{{dataTabs}}" as="t" hint-placeholder-count="2"><button class="{{t.cls}}" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>{{t.label}}</button></sc-for>
+    </div>
+    <div role="group" aria-label="Périmètre" style="display:flex;gap:2px;padding:3px;border-radius:8px;background:#E8E7E2;margin-bottom:5px"><sc-for list="{{sites}}" as="s" hint-placeholder-count="3"><button class="{{s.cls}}" onClick="{{s.pick}}">{{s.label}}</button></sc-for></div>
+  </div>
+
+  <div style="flex:1;background:#FCFCFA;border-radius:12px;box-shadow:0 0 0 .5px rgba(24,24,27,.08),0 20px 50px -30px rgba(24,24,27,.3);display:flex;flex-wrap:wrap;overflow:hidden">
+    <section style="flex:999 1 560px;min-width:0;padding:36px 48px;display:flex;flex-direction:column;gap:28px;box-sizing:border-box">
+      <sc-if value="{{isAct}}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:6px;max-width:680px">
+          <span style="font-size:12.5px;color:#71706B">{{head.k}} · {{scope}}</span>
+          <h1 style="margin:0;font-size:22px;font-weight:500;letter-spacing:-0.02em;line-height:1.35">{{head.t}}</h1>
+        </div>
+      </sc-if>
+      <sc-if value="{{tDec}}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:720px">
+          <sc-for list="{{dec}}" as="m" hint-placeholder-count="2">
+            <div style="display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:12px;background:#F6F5F1;opacity:{{m.op}}">
+              <div style="display:flex;align-items:center;gap:12px"><span style="width:8px;height:8px;border-radius:50%;background:{{m.c}};flex:0 0 8px"></span><span style="flex:1;font-size:15px;font-weight:500">{{m.t}}</span><span class="n" style="font-size:15px">{{m.v}}</span></div>
+              <p style="margin:0 0 0 20px;line-height:1.55;color:#3F3E3A">{{m.s}}</p>
+              <div style="margin-left:20px;display:flex;gap:8px;align-items:center"><button class="{{m.bcls}}" onClick="{{m.tog}}">{{m.bl}}</button><span class="n" style="font-size:11px;color:#A3A29C">{{m.src}}</span></div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{tVal}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:720px">
+          <sc-for list="{{val}}" as="m" hint-placeholder-count="3">
+            <div style="display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:12px;box-shadow:0 0 0 .5px rgba(24,24,27,.12);opacity:{{m.op}}">
+              <div style="display:flex;align-items:baseline;gap:12px"><span style="font-size:12px;color:#71706B;flex:0 0 auto">{{m.kind}}</span><span style="flex:1;font-weight:500">{{m.t}}</span><span class="n" style="font-size:12px;color:#71706B">{{m.v}}</span></div>
+              <div style="padding:12px 14px;border-radius:8px;background:#F6F5F1;font-size:13px;line-height:1.6;color:#2B2A27;white-space:pre-line">{{m.body}}</div>
+              <div style="display:flex;gap:8px;align-items:center"><button class="{{m.bcls}}" onClick="{{m.tog}}">{{m.bl}}</button><span style="font-size:12px;color:#71706B">{{m.note}}</span></div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{tRt}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:2px;max-width:720px">
+          <sc-for list="{{rt}}" as="r" hint-placeholder-count="4">
+            <button class="row" onClick="{{r.pick}}" style="background:{{r.bg}}">
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="font-weight:500">{{r.t}}</span><span style="font-size:12.5px;color:#71706B">{{r.scope}}</span></div>
+              <span style="font-size:12px;color:{{r.stc}}">{{r.st}}</span>
+              <span class="sw" style="background:{{r.swbg}}"><i style="left:{{r.swl}}"></i></span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{dt_plan}}" hint-placeholder-val="{{ false }}"><div class="dt"><div style="display:flex;flex-wrap:wrap"><sc-for list="{{d.plan.kpi}}" as="k" hint-placeholder-count="4"><div style="flex:1 1 140px;padding:0 20px 0 0;margin-right:20px;border-right:.5px solid rgba(24,24,27,.1);display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#71706B">{{k.l}}</span><span class="n" style="font-size:21px;font-weight:500;color:{{k.c}}">{{k.v}}</span><span style="font-size:11.5px;color:#A3A29C">{{k.s}}</span></div></sc-for></div><div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2 style="margin:0;font-size:13px;font-weight:500">Visites du 01/12 · 08:00–10:00</h2><span style="font-size:12px;color:#71706B">{{d.plan.note}}</span></div><table class="t"><thead><tr><th scope="col" style="width:13%;text-align:left;padding-left:0">Créneau</th><th scope="col" style="width:31%;text-align:left">Client</th><th scope="col" style="width:14%;text-align:left">Type</th><th scope="col" style="width:10%;text-align:left">Priorité</th><th scope="col" style="width:19%;text-align:left">Technicien</th><th scope="col" style="width:13%;text-align:left">Statut</th></tr></thead><tbody><sc-for list="{{d.plan.rows}}" as="r" hint-placeholder-count="5"><tr><th scope="row" style="padding-left:0;white-space:normal">{{r.c0}}</th><td class="" style="text-align:left">{{r.c1}}</td><td class="" style="text-align:left">{{r.c2}}</td><td class="" style="text-align:left">{{r.c3}}</td><td class="" style="text-align:left">{{r.c4}}</td><td class="" style="text-align:left">{{r.c5}}</td></tr></sc-for></tbody></table></div></div></sc-if><sc-if value="{{dt_ind}}" hint-placeholder-val="{{ false }}"><div class="dt"><div style="display:flex;flex-direction:column;gap:4px;max-width:620px"><h2 style="margin:0 0 4px;font-size:13px;font-weight:500">Ce que coûtent les retours</h2><sc-for list="{{d.ind.list}}" as="l" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:.5px solid rgba(24,24,27,.08)"><span style="line-height:1.4">{{l.t}}</span><span class="n" style="white-space:nowrap">{{l.v}}</span></div></sc-for><span style="font-size:11px;color:#A3A29C;margin-top:6px" class="n">{{d.ind.src}}</span></div></div></sc-if>
+    </section>
+
+    <aside aria-label="Gaspard" style="flex:1 1 320px;max-width:360px;border-left:.5px solid rgba(24,24,27,.08);padding:28px 26px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box;background:#FAFAF8">
+      <div style="display:flex;align-items:center;gap:12px"><span style="width:34px;height:34px;border-radius:50%;background:#F1F0EC;box-shadow:0 0 0 .5px rgba(24,24,27,.1);display:flex;align-items:center;justify-content:center"><i style="width:14px;height:14px;border-radius:4px;background:#8FA98B"></i></span><div style="display:flex;flex-direction:column"><span style="font-weight:500">Gaspard</span><span style="font-size:12px;color:#71706B">Interventions · tient le planning</span></div></div>
+      <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <span style="font-size:16px;font-weight:500;line-height:1.35">{{sel.t}}</span>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#71706B">Ce que je ferai</span><span style="line-height:1.55">{{sel.how}}</span></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#71706B">Pourquoi</span><span style="line-height:1.55;color:#3F3E3A">{{sel.why}}</span></div>
+          <span class="n" style="font-size:11px;color:#A3A29C">{{sel.src}}</span>
+          <div style="display:flex;gap:8px"><button class="btn p" onClick="{{sel.toggle}}">{{sel.cta}}</button><button class="btn" onClick="{{close}}">Fermer</button></div>
+          <span style="font-size:12px;color:#71706B;line-height:1.5">Je vous montre toujours le premier cas avant d’agir seul.</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{noSel}}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <p style="margin:0;line-height:1.6;color:#3F3E3A">{{sideMsg}}</p>
+          <sc-if value="{{isData}}" hint-placeholder-val="{{ false }}"><button class="btn p" onClick="{{backAct}}" style="align-self:flex-start">Revenir à ce qui vous attend · {{nAct}}</button></sc-if>
+        </div>
+      </sc-if>
+      <div style="margin-top:auto;padding-top:16px;border-top:.5px solid rgba(24,24,27,.1);display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#71706B">Traité avec Gaspard</span><span class="n" style="font-size:20px">{{nDone}}</span><span style="font-size:12px;color:#A3A29C">Compté à partir de vos décisions et validations.</span></div>
+    </aside>
+  </div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+const S={"sites": true, "data": {"ALL": {"scope": "Paris et Lyon", "dec": [{"id": "conf", "t": "14 créneaux réservés deux fois, avec une urgence P1", "v": "14", "c": "#A8401F", "src": "interventions_planifiees · planning_techniciens", "s": "Le 01/12 de 10:00 à 12:00, Julien Dufour a trois visites, dont deux P1. Ce jour-là, 16 techniciens de Gennevilliers présents n’ont aucune visite planifiée, dont Maxime Carre (frigoriste confirmé). Je propose les réaffectations ; vous choisissez."}, {"id": "wait", "t": "43 retours bloqués en attente de pièce", "v": "43", "c": "#C86F36", "src": "interventions_planifiees · pieces", "s": "37 à Paris, 6 à Lyon, prévus à partir du 03/12. Le Bistrot Sakura Sud 95 (P1) attend GENVA-THE-114 ; Hôtels Ondine Lyon-3e (P1) attend POMPE-INO-135. Confirmer les dates ou prévenir les clients du décalage : à vous de dire."}], "val": [{"id": "reaf", "kind": "Réaffectation", "t": "Laboratoire Fine Bouche Nord 29", "v": "01/12 · 10:00–12:00", "body": "Retour P2 : passer de Julien Dufour à Maxime Carre.\nMaxime Carre est présent le 01/12 et n’a aucune visite planifiée.", "note": "Appliqué au planning après validation."}, {"id": "smsp", "kind": "Message client", "t": "Pizzeria Fratelli Paris-15e", "v": "01/12 · 08:00–10:00", "body": "Bonjour, la pièce COMP-KAL-114 est arrivée. Stéphane Paris passera le 1er décembre entre 8 h et 10 h pour terminer la réparation.\nLe SAV Brévane", "note": "Envoyé par SMS au contact du site."}, {"id": "smsl", "kind": "Message client", "t": "Bar de la Mairie Bis 63", "v": "01/12 · 08:00–10:00", "body": "Bonjour, Romain Maillard passera le 1er décembre entre 8 h et 10 h pour la suite de l’intervention.\nLe SAV Brévane", "note": "Envoyé par SMS au contact du site."}], "rt": ["190 visites du 01 au 05/12", "43 retours en attente", "14 conflits cette semaine", "336 remplacements non chiffrés"], "tabs": {"plan": {"kpi": [{"l": "Visites du 01 au 05/12", "v": "190", "s": "143 Paris · 47 Lyon", "c": "#18181B"}, {"l": "En attente de pièce", "v": "43", "s": "retours bloqués", "c": "#A35A14"}, {"l": "Créneaux en double", "v": "14", "s": "avec une urgence P1", "c": "#A8401F"}, {"l": "Résolu au premier passage", "v": "68,9 %", "s": "historique analysé", "c": "#18181B"}], "rows": [{"c0": "08:00-10:00", "c1": "Pizzeria Fratelli Paris-15e", "c2": "Retour", "c3": "P1", "c4": "Stéphane Paris", "c5": "Planifiée"}, {"c0": "08:00-10:00", "c1": "Le Saigon Bis 8", "c2": "Retour", "c3": "P1", "c4": "Mathieu Chevalier", "c5": "Planifiée"}, {"c0": "08:00-10:00", "c1": "Bar de la Mairie Bis 63", "c2": "Retour", "c3": "P1", "c4": "Romain Maillard", "c5": "Planifiée"}, {"c0": "08:00-10:00", "c1": "Le Petit Le Terminus Sud 91", "c2": "Préventive", "c3": "P3", "c4": "Dylan Deschamps", "c5": "Planifiée"}, {"c0": "08:00-10:00", "c1": "Marché Frais Express Paris-2e", "c2": "Préventive", "c3": "P3", "c4": "Inès Rey", "c5": "Planifiée"}, {"c0": "08:00-10:00", "c1": "Le Bistrot Saigon Nord 9", "c2": "Dépannage", "c3": "P2", "c4": "Sandrine Henry", "c5": "En cours"}, {"c0": "08:00-10:00", "c1": "La Olivier", "c2": "Dépannage", "c3": "P1", "c4": "Sarah Carre", "c5": "En cours"}, {"c0": "08:00-10:00", "c1": "Snack Burger Station", "c2": "Dépannage", "c3": "P1", "c4": "Mathieu Chevalier", "c5": "En cours"}, {"c0": "08:00-10:00", "c1": "Le Kebab Istanbul Nord 21", "c2": "Dépannage", "c3": "P1", "c4": "Thomas Huet", "c5": "En cours"}, {"c0": "08:00-10:00", "c1": "Café du Commerce Centre 73", "c2": "Dépannage", "c3": "P2", "c4": "Julien Dufour", "c5": "En cours"}], "note": "Paris et Lyon", "src": "", "list": []}, "ind": {"list": [{"t": "Retours de visite par an, deux agences", "v": "≈ 5 700"}, {"t": "Pannes résolues dès la première visite", "v": "68,9 %"}, {"t": "Visites par technicien et par jour", "v": "2,2 Paris · 1,6 Lyon"}, {"t": "Pièces consommées couvertes par le kit van de 2019", "v": "34 %"}, {"t": "Retours évités par un kit de 50 pièces", "v": "≈ 1 600 / an"}, {"t": "Coût estimé de ce kit, à arbitrer", "v": "≈ 217 k€"}], "src": "interventions · pieces_utilisees · rapports_techniciens", "note": "", "kpi": [], "rows": []}}}, "IDF": {"scope": "Paris", "dec": [{"id": "conf", "t": "14 créneaux réservés deux fois, avec une urgence P1", "v": "14", "c": "#A8401F", "src": "interventions_planifiees · planning_techniciens", "s": "Le 01/12 de 10:00 à 12:00, Julien Dufour a trois visites, dont deux P1. Ce jour-là, 16 techniciens de Gennevilliers présents n’ont aucune visite planifiée, dont Maxime Carre (frigoriste confirmé). Je propose les réaffectations ; vous choisissez."}, {"id": "wait", "t": "37 retours bloqués en attente de pièce", "v": "37", "c": "#C86F36", "src": "interventions_planifiees · pieces", "s": "Prévus à partir du 03/12. Le Bistrot Sakura Sud 95 (P1) attend GENVA-THE-114, Maison Doré Nord 62 (P1) attend REGUL-INO-100. Confirmer les dates ou prévenir les clients du décalage : à vous de dire."}], "val": [{"id": "reaf", "kind": "Réaffectation", "t": "Laboratoire Fine Bouche Nord 29", "v": "01/12 · 10:00–12:00", "body": "Retour P2 : passer de Julien Dufour à Maxime Carre.\nMaxime Carre est présent le 01/12 et n’a aucune visite planifiée.", "note": "Appliqué au planning après validation."}, {"id": "smsp", "kind": "Message client", "t": "Pizzeria Fratelli Paris-15e", "v": "01/12 · 08:00–10:00", "body": "Bonjour, la pièce COMP-KAL-114 est arrivée. Stéphane Paris passera le 1er décembre entre 8 h et 10 h pour terminer la réparation.\nLe SAV Brévane", "note": "Envoyé par SMS au contact du site."}], "rt": ["143 visites du 01 au 05/12", "37 retours en attente", "14 conflits cette semaine", "Paris"], "tabs": {"plan": {"kpi": [{"l": "Visites du 01 au 05/12", "v": "143", "s": "90 planifiées · 16 en cours", "c": "#18181B"}, {"l": "En attente de pièce", "v": "37", "s": "retours bloqués", "c": "#A35A14"}, {"l": "Créneaux en double", "v": "14", "s": "avec une urgence P1", "c": "#A8401F"}, {"l": "Visites par technicien-jour", "v": "2,2", "s": "Lyon : 1,6", "c": "#18181B"}], "rows": [{"c0": "08:00-10:00", "c1": "Pizzeria Fratelli Paris-15e", "c2": "Retour", "c3": "P1", "c4": "Stéphane Paris", "c5": "Planifiée"}, {"c0": "08:00-10:00", "c1": "Le Saigon Bis 8", "c2": "Retour", "c3": "P1", "c4": "Mathieu Chevalier", "c5": "Planifiée"}, {"c0": "08:00-10:00", "c1": "Marché Frais Express Paris-2e", "c2": "Préventive", "c3": "P3", "c4": "Inès Rey", "c5": "Planifiée"}, {"c0": "08:00-10:00", "c1": "Le Bistrot Saigon Nord 9", "c2": "Dépannage", "c3": "P2", "c4": "Sandrine Henry", "c5": "En cours"}, {"c0": "08:00-10:00", "c1": "La Olivier", "c2": "Dépannage", "c3": "P1", "c4": "Sarah Carre", "c5": "En cours"}, {"c0": "08:00-10:00", "c1": "Snack Burger Station", "c2": "Dépannage", "c3": "P1", "c4": "Mathieu Chevalier", "c5": "En cours"}, {"c0": "08:00-10:00", "c1": "Le Kebab Istanbul Nord 21", "c2": "Dépannage", "c3": "P1", "c4": "Thomas Huet", "c5": "En cours"}, {"c0": "08:00-10:00", "c1": "Café du Commerce Centre 73", "c2": "Dépannage", "c3": "P2", "c4": "Julien Dufour", "c5": "En cours"}], "note": "Gennevilliers", "src": "", "list": []}, "ind": {"list": [{"t": "Retours de visite par an, deux agences", "v": "≈ 5 700"}, {"t": "Pannes résolues dès la première visite", "v": "68,9 %"}, {"t": "Visites par technicien et par jour", "v": "2,2"}, {"t": "Pièces consommées couvertes par le kit van de 2019", "v": "34 %"}, {"t": "Retours évités par un kit de 50 pièces", "v": "≈ 1 600 / an"}, {"t": "Coût estimé de ce kit, à arbitrer", "v": "≈ 217 k€"}], "src": "interventions · pieces_utilisees · rapports_techniciens", "note": "", "kpi": [], "rows": []}}}, "LYO": {"scope": "Lyon", "dec": [{"id": "wait", "t": "6 retours bloqués en attente de pièce", "v": "6", "c": "#C86F36", "src": "interventions_planifiees · pieces", "s": "Prévus à partir du 03/12. Hôtels Ondine Lyon-3e (P1) attend POMPE-INO-135. Confirmer les dates ou prévenir les clients du décalage : à vous de dire."}, {"id": "vide", "t": "10 techniciens présents sans visite dans le planning", "v": "10", "c": "#C86F36", "src": "planning_techniciens · interventions_planifiees", "s": "Le 01/12, 15 techniciens lyonnais travaillent mais 10 n’ont aucune visite enregistrée : leurs bons sont sur papier. Faire saisir les visites dans l’outil, ou me laisser transcrire les bons scannés ?"}], "val": [{"id": "smsl", "kind": "Message client", "t": "Bar de la Mairie Bis 63", "v": "01/12 · 08:00–10:00", "body": "Bonjour, Romain Maillard passera le 1er décembre entre 8 h et 10 h pour la suite de l’intervention.\nLe SAV Brévane", "note": "Envoyé par SMS au contact du site."}], "rt": ["47 visites du 01 au 05/12", "6 retours en attente", "aucun conflit cette semaine", "Lyon"], "tabs": {"plan": {"kpi": [{"l": "Visites du 01 au 05/12", "v": "47", "s": "41 planifiées", "c": "#18181B"}, {"l": "En attente de pièce", "v": "6", "s": "retours bloqués", "c": "#A35A14"}, {"l": "Créneaux en double", "v": "0", "s": "planning papier incomplet", "c": "#18181B"}, {"l": "Visites par technicien-jour", "v": "1,6", "s": "Paris : 2,2", "c": "#18181B"}], "rows": [{"c0": "08:00-10:00", "c1": "Bar de la Mairie Bis 63", "c2": "Retour", "c3": "P1", "c4": "Romain Maillard", "c5": "Planifiée"}, {"c0": "08:00-10:00", "c1": "Le Petit Le Terminus Sud 91", "c2": "Préventive", "c3": "P3", "c4": "Dylan Deschamps", "c5": "Planifiée"}], "note": "Vénissieux · le reste est sur papier", "src": "", "list": []}, "ind": {"list": [{"t": "Retours de visite par an, deux agences", "v": "≈ 5 700"}, {"t": "Pannes résolues dès la première visite", "v": "68,9 %"}, {"t": "Visites par technicien et par jour", "v": "1,6"}, {"t": "Pièces consommées couvertes par le kit van de 2019", "v": "34 %"}, {"t": "Retours évités par un kit de 50 pièces", "v": "≈ 1 600 / an"}, {"t": "Coût estimé de ce kit, à arbitrer", "v": "≈ 217 k€"}], "src": "interventions · pieces_utilisees · rapports_techniciens", "note": "", "kpi": [], "rows": []}}}}, "routines": [{"id": "eta", "t": "Prévenir le client de son créneau", "how": "Envoyer la veille un SMS avec le nom du technicien et la plage horaire, puis un message s’il prend du retard.", "why": "Environ 42 % des appels au SAV demandent quand le technicien arrive. 9 clients ont écrit « toujours personne » en deux semaines.", "src": "appels_aircall · courriels · interventions_planifiees"}, {"id": "piece", "t": "Replanifier dès que la pièce arrive", "how": "Suivre les pièces attendues et proposer un créneau de retour le jour de leur réception.", "why": "Les retours attendent une pièce sans date de réception suivie ; 20 relances clients sur ce sujet en deux semaines.", "src": "interventions_planifiees · courriels"}, {"id": "double", "t": "Signaler les créneaux réservés deux fois", "how": "Contrôler chaque soir le planning du lendemain et proposer un technicien libre pour chaque conflit.", "why": "14 conflits avec une urgence P1 sur la semaine du 01/12, tous à Gennevilliers.", "src": "interventions_planifiees · planning_techniciens"}, {"id": "devis", "t": "Proposer un devis quand le rapport signale un remplacement", "how": "Lire les rapports des techniciens et préparer le devis de remplacement pour validation commerciale.", "why": "336 des 354 remplacements signalés dans les rapports n’ont jamais été chiffrés. Un devis envoyé sous 2 jours est accepté une fois sur deux.", "src": "rapports_techniciens · devis"}], "heads": {"dec": ["À décider", "Deux sujets de planning demandent votre arbitrage."], "val": ["À valider", "Gaspard a préparé ces changements et ces messages."], "rt": ["Confié aux agents", "Ce que Gaspard fait seul, une fois que vous le lui confiez."]}, "okNote": "Validé : Gaspard s’en charge.", "brief": "J’ai croisé le planning du 01 au 05/12 avec la présence des techniciens et les pièces attendues. Je repère les conflits et les retours bloqués, je préviens les clients ; vous décidez des réaffectations.", "dataMsg": "Vous êtes dans les données. Tout le planning est consultable ici ; ce qui demande une décision reste dans les onglets de gauche.", "who": "Gaspard", "dataTabs": [["plan", "Planning"], ["ind", "Retours et pièces"]]};
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={site:'ALL',tab:'dec',sel:null,on:{},done:{},v:{}};}
+  renderVals(){
+    const st=this.state, s=S.sites?st.site:'ALL', d=S.data[s];
+    const dec=d.dec.map(x=>{const dn=!!st.done[s+x.id];return {...x,op:dn?'.45':'1',bcls:dn?'btn':'btn p',bl:dn?'Traité · annuler':'Marquer comme traité',tog:()=>this.setState({done:{...this.state.done,[s+x.id]:!dn}})};});
+    const val=(d.val||[]).map(x=>{const ok=!!st.v[s+x.id];return {...x,note:ok?S.okNote:x.note,op:ok?'.55':'1',bcls:ok?'btn':'btn p',bl:ok?'Validé · annuler':'Valider',tog:()=>this.setState({v:{...this.state.v,[s+x.id]:!ok}})};});
+    let tab=st.tab; if(tab==='val'&&!val.length) tab='dec';
+    const rt=S.routines.map((r,i)=>{const on=!!st.on[r.id],sl=st.sel===r.id;return {...r,scope:d.rt[i],st:on?'Confiée':'À confier',stc:on?'#3D6E96':'#A3A29C',swbg:on?'#3D6E96':'#DAD9D4',swl:on?'14px':'2px',bg:sl?'#F1F0EC':'transparent',pick:()=>this.setState({sel:sl?null:r.id}),toggle:()=>this.setState({on:{...this.state.on,[r.id]:!on}}),cta:on?'Reprendre la main':'Confier à '+S.who};});
+    const nOn=rt.filter(r=>r.st==='Confiée').length, nDec=dec.filter(x=>x.op==='1').length, nVal=val.filter(x=>x.op==='1').length;
+    const go=id=>()=>this.setState({tab:id,sel:null});
+    const mk=(id,label,n,blue)=>({label,n:String(n),cls:tab===id?'tab on':'tab',sel:tab===id?'true':'false',cb:blue?'#E3ECF4':(n>0?'#F4E3CF':'#EFEEEA'),cf:blue?'#2E4A63':(n>0?'#8A4B12':'#71706B'),pick:go(id)});
+    const actTabs=[mk('dec','À décider',nDec)]; if(val.length) actTabs.push(mk('val','À valider',nVal)); actTabs.push(mk('rt','Confié aux agents',nOn+'/'+rt.length,true));
+    const isData=S.dataTabs.some(t=>t[0]===tab), sel=rt.find(r=>r.id===st.sel);
+    const nDone=Object.keys(st.done).filter(k=>st.done[k]).length+Object.keys(st.v).filter(k=>st.v[k]).length;
+    const out={dec,val,rt,actTabs,scope:d.scope,d:d.tabs,isData,isAct:!isData,tDec:tab==='dec',tVal:tab==='val',tRt:tab==='rt',
+      head:S.heads[tab]?{k:S.heads[tab][0],t:S.heads[tab][1]}:{k:'',t:''},
+      dataTabs:S.dataTabs.map(([id,l])=>({label:l,cls:tab===id?'tab on':'tab',sel:tab===id?'true':'false',pick:go(id)})),
+      nAct:String(nDec+nVal),nDone:String(nDone),hasSel:!!sel&&tab==='rt',noSel:!(sel&&tab==='rt'),sel:sel||{},close:()=>this.setState({sel:null}),backAct:go('dec'),
+      sideMsg:isData?S.dataMsg:S.brief,
+      sites:[['ALL','Consolidé'],['IDF','Paris'],['LYO','Lyon']].map(([k2,l])=>({label:l,cls:k2===s?'seg on':'seg',pick:()=>this.setState({site:k2})}))};
+    S.dataTabs.forEach(([id])=>{out['dt_'+id]=tab===id;});
+    return out;
+  }
+}
+</script>
+</body>
+</html>

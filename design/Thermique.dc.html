@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Thermos · Finance · Direction Thermique</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0F0F0E}
+.n{font-family:'Geist Mono',monospace;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+.tab{position:relative;padding:9px 14px 11px;font:inherit;font-size:13px;color:#8C8A84;border:0;background:none;cursor:pointer;border-radius:10px 10px 0 0}
+.tab:hover{color:#EDEBE6}
+.tab.on{background:#191917;color:#EDEBE6}
+.tab.on::before,.tab.on::after{content:"";position:absolute;bottom:0;width:12px;height:12px}
+.tab.on::before{left:-12px;background:radial-gradient(circle at 0 0,transparent 11.5px,#191917 12px)}
+.tab.on::after{right:-12px;background:radial-gradient(circle at 100% 0,transparent 11.5px,#191917 12px)}
+.seg{border:0;background:none;font:inherit;font-size:12.5px;padding:6px 11px;border-radius:7px;color:#8C8A84;cursor:pointer}
+.seg.on{background:#2A2A27;color:#EDEBE6}
+.ic{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:10px;color:#8C8A84;text-decoration:none}
+.ic:hover{background:#1F1F1D;color:#EDEBE6}
+.btn{font:inherit;font-size:12px;border-radius:7px;padding:6px 10px;cursor:pointer;border:1px solid rgba(237,235,230,.14);background:transparent;color:#EDEBE6}
+.btn.p{background:#EDEBE6;color:#121211;border-color:#EDEBE6}
+.bar:hover{opacity:.85}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:1080px;font-family:Geist,system-ui,sans-serif;color:#EDEBE6;background:#0F0F0E">
+<nav aria-label="Départements" style="flex:0 0 64px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 0">
+  <svg width="26" height="26" viewBox="0 0 22 22" aria-hidden="true" style="margin-bottom:14px"><defs><linearGradient id="h" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8DB8DD"/><stop offset="1" stop-color="#E8A04C"/></linearGradient></defs><circle cx="11" cy="11" r="9" fill="none" stroke="url(#h)" stroke-width="3"/><circle cx="11" cy="11" r="3" fill="#EDEBE6"/></svg>
+  <a class="ic" href="#" aria-label="Finance" style="background:#222220;color:#E8A04C"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></a>
+  <a class="ic" href="#" aria-label="Clients et contrats"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg></a>
+  <a class="ic" href="#" aria-label="Opérations"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 16V7h11v9M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg></a>
+  <a class="ic" href="#" aria-label="Équipes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></a>
+  <a class="ic" href="#" aria-label="Communications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></a>
+</nav>
+<main style="flex:999 1 900px;min-width:0;display:flex;flex-direction:column;padding:10px 12px 12px 0">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-left:12px">
+    <div role="tablist" style="display:flex;gap:2px;flex-wrap:wrap">
+      <button class="tab on" role="tab" aria-selected="true">Vue d'ensemble</button><button class="tab" role="tab">Facturation</button><button class="tab" role="tab">Recouvrement</button><button class="tab" role="tab">Fuites</button><button class="tab" role="tab">Garanties</button><button class="tab" role="tab">Activité IA</button><button class="tab" role="tab">Récupéré</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+      <div style="display:flex;gap:2px;padding:3px;background:#1A1A18;border-radius:9px" role="group" aria-label="Périmètre"><sc-for list="{{sites}}" as="s" hint-placeholder-count="3"><button class="{{s.cls}}" onClick="{{s.pick}}">{{s.label}}</button></sc-for></div>
+      <span class="n" style="font-size:11px;color:#8C8A84;border:1px solid rgba(237,235,230,.14);border-radius:5px;padding:4px 7px">⌘K</span>
+    </div>
+  </div>
+  <div style="flex:1;background:#191917;border-radius:14px;display:flex;flex-wrap:wrap;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)">
+    <section style="flex:999 1 640px;min-width:0;padding:26px 30px;display:flex;flex-direction:column;gap:26px;box-sizing:border-box">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:0">
+        <sc-for list="{{d.read}}" as="r" hint-placeholder-count="4">
+          <div style="flex:1 1 150px;padding:0 22px 0 0;margin-right:22px;border-right:1px solid rgba(237,235,230,.08);display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:12px;color:#8C8A84">{{r.l}}</span>
+            <span class="n" style="font-size:26px;font-weight:500;color:{{r.c}}">{{r.v}}</span>
+            <span style="font-size:11.5px;color:#8C8A84">{{r.s}}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+          <h2 style="margin:0;font-size:14px;font-weight:500">Facturé et encaissé · 12 derniers mois · TTC</h2>
+          <div style="display:flex;gap:16px;font-size:12px;color:#8C8A84"><span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#3A3A36;vertical-align:-1px"></span> Facturé</span><span><span style="display:inline-block;width:10px;height:3px;background:#8DB8DD;vertical-align:3px"></span> Encaissé</span><span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#E8A04C;vertical-align:-1px"></span> Écart &gt; 150 k€ (consolidé) · &gt; 100 k€ (site)</span></div>
+        </div>
+        <svg viewBox="0 0 760 230" style="width:100%;height:auto" role="img" aria-label="{{d.chartLabel}}">
+          <line x1="0" y1="200" x2="760" y2="200" stroke="rgba(237,235,230,.12)"/>
+          <sc-for list="{{d.bars}}" as="b" hint-placeholder-count="12">
+            <rect class="bar" x="{{b.x}}" y="{{b.y}}" width="38" height="{{b.h}}" rx="3" fill="{{b.fill}}"></rect>
+            <rect x="{{b.x}}" y="{{b.ey}}" width="38" height="3" rx="1.5" fill="#8DB8DD"></rect>
+            <text x="{{b.tx}}" y="218" fill="#8C8A84" font-size="11" text-anchor="middle" font-family="Geist">{{b.m}}</text>
+          </sc-for>
+        </svg>
+        <div style="display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:10px;background:#20201E">
+          <div style="width:22px;height:22px;flex:0 0 22px;border-radius:7px;background:conic-gradient(from 200deg,#8DB8DD,#3A3A36,#E8A04C,#8DB8DD);display:flex;align-items:center;justify-content:center"><div style="width:8px;height:8px;border-radius:50%;background:#EDEBE6"></div></div>
+          <p style="margin:0;font-size:13px;line-height:1.55;color:#CFCCC5"><strong style="color:#EDEBE6;font-weight:500">Octave · </strong>{{d.note}}</p>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <h2 style="margin:0;font-size:14px;font-weight:500">Où se trouve la chaleur · créances par ancienneté et agence</h2>
+        <div style="display:grid;grid-template-columns:90px repeat(6,minmax(0,1fr));gap:3px;font-size:11.5px">
+          <span></span><span style="color:#8C8A84">Non échu</span><span style="color:#8C8A84">0–30 j</span><span style="color:#8C8A84">31–60 j</span><span style="color:#8C8A84">61–90 j</span><span style="color:#8C8A84">91–180 j</span><span style="color:#8C8A84">+180 j</span>
+          <sc-for list="{{heat}}" as="h" hint-placeholder-count="14"><div style="{{h.st}}">{{h.v}}</div></sc-for>
+        </div>
+      </div>
+    </section>
+
+    <aside aria-label="File d'approbation" style="flex:1 1 340px;max-width:380px;border-left:1px solid rgba(237,235,230,.07);padding:24px 22px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:14px;font-weight:500">À approuver</h2><span class="n" style="font-size:12px;color:#E8A04C">{{pending}} en attente</span></div>
+      <sc-for list="{{d.queue}}" as="q" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:10px;background:#20201E;box-shadow:inset 0 0 0 1px rgba(237,235,230,.05)">
+          <div style="display:flex;justify-content:space-between;gap:10px"><span style="font-size:13px;font-weight:500;line-height:1.4">{{q.t}}</span><span class="n" style="font-size:13px;color:{{q.c}};white-space:nowrap">{{q.v}}</span></div>
+          <span style="font-size:12px;color:#A9A69F;line-height:1.5">{{q.s}}</span>
+          <div style="display:flex;gap:6px"><button class="{{q.bcls}}" onClick="{{q.ok}}">{{q.blabel}}</button></div>
+        </div>
+      </sc-for>
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:1px solid rgba(237,235,230,.07)">
+        <span style="font-size:12px;color:#8C8A84">Réellement encaissé grâce à Thermos</span>
+        <span class="n" style="font-size:22px">0 €</span>
+        <span style="font-size:11.5px;color:#8C8A84;line-height:1.45">Aucune action exécutée à ce jour. Compté seulement après rapprochement bancaire.</span>
+      </div>
+    </aside>
+  </div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={site:'ALL',ok:{}};}
+  renderVals(){
+    const M=['déc.','janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.'];
+    const F={ALL:[[1378,1433],[1216,1266],[1327,1329],[1681,1175],[1430,1441],[1411,1591],[1235,1224],[1600,1266],[1314,1564],[1581,1421],[1527,1439],[1369,1441]],
+      IDF:[[1026,1126],[1009,1003],[1001,1061],[1345,941],[1107,1103],[1062,1171],[921,907],[1211,1028],[1095,1179],[1332,1173],[1304,1191],[1072,1219]],
+      LYO:[[352,307],[206,262],[325,267],[336,233],[323,338],[348,420],[314,317],[388,238],[219,384],[249,248],[223,247],[296,221]]};
+    const D={
+      ALL:{read:[['Encours clients','3 440 530 €','3 772 factures impayées','#EDEBE6'],['Échu','1 935 921 €','56 % de l’encours','#E8A04C'],['Échu depuis +180 j','714 823 €','risque de perte','#E2553A'],['Trésorerie','310 000 €','découvert non renouvelé','#8DB8DD']],
+        note:'en mars, 507 k€ ont été facturés de plus qu’encaissés, et 333 k€ en juillet. Sur 12 mois, les encaissements suivent la facturation ; le stock de créances, lui, ne baisse pas : 692 factures échues depuis plus de 30 jours n’ont jamais été relancées.',
+        queue:[['Facturer 284 interventions avant forclusion','60 060 €','Terminées depuis moins de 6 semaines, sans facture. Au-delà, elles ne seront plus facturées.','#E2553A'],['Relancer 692 factures sans aucune relance','535 145 €','Séquence de 3 courriels préparée, ton adapté au montant et à l’historique.','#E8A04C'],['Déposer 2 réclamations garantie','404 €','Délai de 60 jours atteint aujourd’hui : Kalda et Polarys.','#E8A04C'],['Émettre des avoirs à 625 clients sous contrat','94 750 €','Déplacement ou main-d’œuvre facturés alors que le contrat les couvre.','#8DB8DD']]},
+      IDF:{read:[['Encours clients','2 754 877 €','2 875 factures impayées','#EDEBE6'],['Échu','1 515 223 €','55 % de l’encours','#E8A04C'],['Échu depuis +180 j','526 844 €','risque de perte','#E2553A'],['Trésorerie','310 000 €','consolidée, non ventilée','#8DB8DD']],
+        note:'en mars, Paris a facturé 404 k€ de plus qu’encaissé. Depuis l’appli terrain (juin 2025), les factures partent à J+2 au lieu de J+16 : le problème parisien est le recouvrement, plus la facturation.',
+        queue:[['Facturer 97 interventions avant forclusion','23 944 €','Terminées depuis moins de 6 semaines, sans facture.','#E2553A'],['Relancer 504 factures sans aucune relance','408 982 €','Séquence de 3 courriels préparée.','#E8A04C'],['Déposer 2 réclamations garantie','404 €','Délai de 60 jours atteint aujourd’hui : Kalda et Polarys.','#E8A04C'],['Émettre des avoirs à 190 clients sous contrat','29 840 €','Prestations couvertes facturées à tort.','#8DB8DD']]},
+      LYO:{read:[['Encours clients','685 654 €','897 factures impayées','#EDEBE6'],['Échu','420 700 €','61 % de l’encours','#E8A04C'],['Échu depuis +180 j','187 979 €','27 % de l’encours','#E2553A'],['Trésorerie','310 000 €','consolidée, non ventilée','#8DB8DD']],
+        note:'Lyon facture en moyenne 16 jours après l’intervention, car les bons papier sont saisis 8 jours plus tard. 8 % des interventions facturables ne sont jamais facturées. 27 % de l’encours lyonnais a plus de six mois.',
+        queue:[['Facturer 187 interventions avant forclusion','36 116 €','Bons saisis, intervention de moins de 6 semaines, aucune facture EBP.','#E2553A'],['Relancer 188 factures sans aucune relance','126 163 €','Séquence de 3 courriels préparée.','#E8A04C'],['Déposer 1 réclamation garantie','309 €','Inoxa REGUL-INO-100, échéance le 20/12.','#E8A04C'],['Émettre des avoirs à 435 clients sous contrat','64 910 €','Lyon ne voit pas les contrats gérés à Paris.','#8DB8DD']]}
+    };
+    const s=this.state.site,d=D[s],f=F[s];
+    const max=Math.max(...f.flat()),k=180/max,thr=s==='ALL'?150:100;
+    const bars=f.map(([a,b],i)=>{const x=8+i*62;return {x,tx:x+19,m:M[i],y:200-a*k,h:a*k,ey:200-b*k-1.5,fill:(a-b)>thr?'#E8A04C':'#3A3A36'};});
+    const H={IDF:[1239655,575485,256337,61351,95206,526844],LYO:[264954,71271,69497,28975,62978,187979]};
+    const hc=['#2B3A46','#3B4A50','#5A4A33','#6E4E2B','#80492A','#8E3424'];
+    const heat=[];
+    [['IDF','Paris'],['LYO','Lyon']].forEach(([key,lab])=>{
+      const dim=s!=='ALL'&&s!==key;
+      heat.push({v:lab,st:'padding:12px 0;color:'+(dim?'#5C5A55':'#EDEBE6')+';font-size:12.5px'});
+      const tot=H[key].reduce((a,b)=>a+b,0);
+      H[key].forEach((v,i)=>{const sh=v/tot;heat.push({v:Math.round(v/1000).toLocaleString('fr-FR')+' k€',st:'padding:12px 10px;border-radius:6px;font-family:Geist Mono,monospace;font-size:12.5px;color:'+(dim?'#5C5A55':'#EDEBE6')+';background:'+(dim?'#1F1F1D':hc[i])+';opacity:'+(dim?1:(0.45+sh*1.4).toFixed(2))});});
+    });
+    const queue=d.queue.map((q,i)=>{const ok=!!this.state.ok[s+i];return {t:q[0],v:q[1],s:q[2],c:q[3],bcls:ok?'btn':'btn p',blabel:ok?'Approuvé':'Approuver',ok:()=>this.setState({ok:{...this.state.ok,[s+i]:!ok}})};});
+    return {d:{...d,read:d.read.map(r=>({l:r[0],v:r[1],s:r[2],c:r[3]})),bars,queue,chartLabel:'Facturé et encaissé par mois, décembre 2025 à novembre 2026'},heat,
+      pending:queue.filter(q=>q.blabel==='Approuver').length,
+      sites:[['ALL','Consolidé'],['IDF','Paris'],['LYO','Lyon']].map(([k2,l])=>({label:l,cls:k2===s?'seg on':'seg',pick:()=>this.setState({site:k2})}))};
+  }
+}
+</script>
+</body>
+</html>

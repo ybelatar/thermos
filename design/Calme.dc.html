@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Thermos · Finance</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F1F0EC}
+.n{font-family:'Geist Mono',monospace;font-variant-numeric:tabular-nums;letter-spacing:-0.03em}
+.nav{display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:7px;font-size:13.5px;color:#55544F;text-decoration:none}
+.nav:hover{background:rgba(24,24,27,.045)}
+.tab{position:relative;height:38px;padding:0 14px;font:inherit;font-size:13px;color:#71706B;border:0;background:none;cursor:pointer;border-radius:10px 10px 0 0;display:flex;align-items:center;gap:7px}
+.tab:hover{color:#18181B}
+.tab.on{background:#FCFCFA;color:#18181B;font-weight:500}
+.tab.on::before,.tab.on::after{content:"";position:absolute;bottom:0;width:10px;height:10px}
+.tab.on::before{left:-10px;background:radial-gradient(circle at 0 0,transparent 9.5px,#FCFCFA 10px)}
+.tab.on::after{right:-10px;background:radial-gradient(circle at 100% 0,transparent 9.5px,#FCFCFA 10px)}
+.cnt{min-width:18px;height:18px;padding:0 5px;border-radius:9px;font-size:11px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.seg{border:0;background:none;font:inherit;font-size:12.5px;height:28px;padding:0 10px;border-radius:6px;color:#71706B;cursor:pointer}
+.seg.on{background:#FCFCFA;color:#18181B;box-shadow:0 0 0 .5px rgba(24,24,27,.12),0 1px 2px rgba(24,24,27,.06)}
+.row{font:inherit;color:inherit;text-align:left;width:100%;border:0;background:none;cursor:pointer;border-radius:10px;padding:14px;display:flex;align-items:center;gap:14px}
+.row:hover{background:#F6F5F1}
+.btn{font:inherit;font-size:12.5px;height:30px;padding:0 12px;border-radius:7px;cursor:pointer;border:0;background:#EFEEEA;color:#18181B;white-space:nowrap}
+.btn:hover{background:#E6E5E0}
+.btn.p{background:#18181B;color:#FCFCFA}
+.sw{width:30px;height:18px;border-radius:9px;position:relative;flex:0 0 30px}
+.sw i{position:absolute;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t th,.t td{border-bottom:.5px solid rgba(24,24,27,.08);padding:0 10px;height:40px;font-size:13px;text-align:left;font-weight:400}
+.t thead th{height:32px;font-size:12px;color:#71706B}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:1080px;font-family:Geist,system-ui,sans-serif;color:#18181B;background:#F1F0EC;font-size:13.5px">
+
+<aside style="flex:0 0 236px;padding:14px 10px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:2px 6px 0 10px">
+    <div style="display:flex;align-items:center;gap:9px"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><defs><linearGradient id="k" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#6E9BC3"/><stop offset="1" stop-color="#D4862F"/></linearGradient></defs><circle cx="11" cy="11" r="8.5" fill="none" stroke="url(#k)" stroke-width="3"/><circle cx="11" cy="11" r="2.6" fill="#18181B"/></svg><strong style="font-size:14px;font-weight:600;letter-spacing:-0.01em">Thermos</strong></div>
+    <button aria-label="Replier la barre latérale" style="width:28px;height:28px;border:0;background:none;border-radius:6px;color:#71706B;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
+  </div>
+  <button style="font:inherit;display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:8px;border:0;background:#E8E7E2;color:#71706B;font-size:13px;cursor:pointer;margin:0 2px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Chercher ou demander<span class="n" style="margin-left:auto;font-size:11px">⌘K</span></button>
+  <nav aria-label="Départements" style="display:flex;flex-direction:column;gap:1px">
+    <a class="nav" href="#" style="background:#FCFCFA;color:#18181B;font-weight:500;box-shadow:0 0 0 .5px rgba(24,24,27,.1)"><span style="width:16px;height:16px;border-radius:50%;background:conic-gradient(#6E9BC3,#D4862F,#6E9BC3);display:flex;align-items:center;justify-content:center"><i style="width:6px;height:6px;border-radius:50%;background:#18181B"></i></span>Finance<span class="cnt n" style="margin-left:auto;background:#F4E3CF;color:#8A4B12">{{nAct}}</span></a>
+    <a class="nav" href="Clients.dc.html"><span style="width:16px;height:16px;display:flex;align-items:center"><i style="width:10px;height:10px;border-radius:50%;background:#6E9BC3"></i><i style="width:10px;height:10px;border-radius:50%;background:#A9C4DB;margin-left:-4px"></i></span>Clients<span class="cnt n" style="margin-left:auto;background:#E3ECF4;color:#2E4A63">14</span></a>
+    <a class="nav" href="Interventions.dc.html"><span style="width:16px;height:16px;display:flex;align-items:center;justify-content:center"><i style="width:11px;height:11px;border-radius:3px;background:#8FA98B"></i></span>Interventions<span class="cnt n" style="margin-left:auto;background:#E4ECE2;color:#3E5A3A">4</span></a>
+    <a class="nav" href="Equipes.dc.html"><span style="width:16px;height:16px;display:flex;align-items:center;justify-content:center"><i style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid #B39DC2"></i></span>Équipes<span class="cnt n" style="margin-left:auto;background:#ECE5F1;color:#5A4668">2</span></a>
+    <a class="nav" href="Messages.dc.html"><span style="width:16px;height:16px;display:flex;align-items:center;justify-content:center"><i style="width:12px;height:8px;border-radius:4px;background:#C8A76B"></i></span>Messages<span class="cnt n" style="margin-left:auto;background:#F2EADB;color:#6B5320">5</span></a>
+  </nav>
+  <div style="margin-top:auto;padding:0 10px;font-size:11.5px;color:#A3A29C;line-height:1.5">Sage · EBP · Sellsy · appli terrain<br>données au 01/12/2026</div>
+</aside>
+
+<main style="flex:999 1 900px;min-width:0;display:flex;flex-direction:column;padding:8px 10px 10px 0">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-left:10px">
+    <div role="tablist" aria-label="Finance" style="display:flex;align-items:flex-end;gap:2px;flex-wrap:wrap">
+      <sc-for list="{{actTabs}}" as="t" hint-placeholder-count="3"><button class="{{t.cls}}" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}">{{t.label}}<span class="cnt n" style="background:{{t.cb}};color:{{t.cf}}">{{t.n}}</span></button></sc-for>
+      <span style="width:1px;height:18px;background:rgba(24,24,27,.14);margin:0 10px 10px" aria-hidden="true"></span>
+      <sc-for list="{{dataTabs}}" as="t" hint-placeholder-count="2"><button class="{{t.cls}}" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>{{t.label}}</button></sc-for>
+    </div>
+    <div role="group" aria-label="Périmètre" style="display:flex;gap:2px;padding:3px;border-radius:8px;background:#E8E7E2;margin-bottom:5px"><sc-for list="{{sites}}" as="s" hint-placeholder-count="3"><button class="{{s.cls}}" onClick="{{s.pick}}">{{s.label}}</button></sc-for></div>
+  </div>
+
+  <div style="flex:1;background:#FCFCFA;border-radius:12px;box-shadow:0 0 0 .5px rgba(24,24,27,.08),0 20px 50px -30px rgba(24,24,27,.3);display:flex;flex-wrap:wrap;overflow:hidden">
+    <section style="flex:999 1 560px;min-width:0;padding:36px 48px;display:flex;flex-direction:column;gap:28px;box-sizing:border-box">
+
+      <sc-if value="{{isAct}}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:6px;max-width:680px">
+          <span style="font-size:12.5px;color:#71706B">{{head.k}} · {{d.scope}}</span>
+          <h1 style="margin:0;font-size:22px;font-weight:500;letter-spacing:-0.02em;line-height:1.35">{{head.t}}</h1>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{tDec}}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:720px">
+          <sc-for list="{{dec}}" as="m" hint-placeholder-count="2">
+            <div style="display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:12px;background:#F6F5F1;opacity:{{m.op}}">
+              <div style="display:flex;align-items:center;gap:12px"><span style="width:8px;height:8px;border-radius:50%;background:{{m.c}};flex:0 0 8px"></span><span style="flex:1;font-size:15px;font-weight:500">{{m.t}}</span><span class="n" style="font-size:15px">{{m.v}}</span></div>
+              <p style="margin:0 0 0 20px;line-height:1.55;color:#3F3E3A">{{m.s}}</p>
+              <div style="margin-left:20px;display:flex;gap:8px;align-items:center"><button class="{{m.bcls}}" onClick="{{m.tog}}">{{m.bl}}</button><span class="n" style="font-size:11px;color:#A3A29C">{{m.src}}</span></div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{tVal}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:720px">
+          <sc-for list="{{val}}" as="m" hint-placeholder-count="3">
+            <div style="display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:12px;box-shadow:0 0 0 .5px rgba(24,24,27,.12);opacity:{{m.op}}">
+              <div style="display:flex;align-items:baseline;gap:12px"><span style="font-size:12px;color:#71706B;flex:0 0 auto">{{m.kind}}</span><span style="flex:1;font-weight:500">{{m.t}}</span><span class="n">{{m.v}}</span></div>
+              <div style="padding:12px 14px;border-radius:8px;background:#F6F5F1;font-size:13px;line-height:1.6;color:#2B2A27;white-space:pre-line">{{m.body}}</div>
+              <div style="display:flex;gap:8px;align-items:center"><button class="{{m.bcls}}" onClick="{{m.tog}}">{{m.bl}}</button><span style="font-size:12px;color:#71706B">{{m.note}}</span></div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{tRt}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:2px;max-width:720px">
+          <sc-for list="{{rt}}" as="r" hint-placeholder-count="4">
+            <button class="row" onClick="{{r.pick}}" style="background:{{r.bg}}">
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="font-weight:500">{{r.t}}</span><span style="font-size:12.5px;color:#71706B">{{r.scope}}</span></div>
+              <span style="font-size:12px;color:{{r.stc}}">{{r.st}}</span>
+              <span class="sw" style="background:{{r.swbg}}"><i style="left:{{r.swl}}"></i></span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{tDash}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:32px">
+          <div style="display:flex;flex-wrap:wrap;gap:0">
+            <sc-for list="{{d.kpi}}" as="k" hint-placeholder-count="4"><div style="flex:1 1 140px;padding:0 20px 0 0;margin-right:20px;border-right:.5px solid rgba(24,24,27,.1);display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#71706B">{{k.l}}</span><span class="n" style="font-size:21px;font-weight:500;color:{{k.c}}">{{k.v}}</span><span style="font-size:11.5px;color:#A3A29C">{{k.s}}</span></div></sc-for>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-size:13px;font-weight:500">Facturé et encaissé · 12 mois · TTC</h2><span style="font-size:12px;color:#71706B"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#DCDBD5"></span> Facturé   <span style="display:inline-block;width:10px;height:3px;background:#3D6E96;vertical-align:3px"></span> Encaissé   <span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#E7B57A"></span> Facturé bien au-delà de l’encaissé</span></div>
+            <svg viewBox="0 0 760 210" style="width:100%;height:auto" role="img" aria-label="Facturé et encaissé par mois, de décembre 2025 à novembre 2026">
+              <line x1="0" y1="180" x2="760" y2="180" stroke="rgba(24,24,27,.12)"/>
+              <sc-for list="{{bars}}" as="b" hint-placeholder-count="12"><rect x="{{b.x}}" y="{{b.y}}" width="38" height="{{b.h}}" rx="3" fill="{{b.fill}}"></rect><rect x="{{b.x}}" y="{{b.ey}}" width="38" height="3" rx="1.5" fill="#3D6E96"></rect><text x="{{b.tx}}" y="199" fill="#71706B" font-size="11" text-anchor="middle" font-family="Geist">{{b.m}}</text></sc-for>
+            </svg>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:40px">
+            <div style="flex:3 1 340px;min-width:0;display:flex;flex-direction:column;gap:8px">
+              <h2 style="margin:0;font-size:13px;font-weight:500">Débiteurs les plus exposés</h2>
+              <table class="t"><thead><tr><th scope="col" style="width:52%;padding-left:0">Client</th><th scope="col" style="width:24%;text-align:right">Échu TTC</th><th scope="col" style="width:24%;text-align:right">Retard</th></tr></thead>
+              <tbody><sc-for list="{{d.top}}" as="r" hint-placeholder-count="5"><tr><th scope="row" style="padding-left:0">{{r.nom}}</th><td class="n" style="text-align:right">{{r.du}}</td><td class="n" style="text-align:right;color:{{r.rc}}">{{r.retard}}</td></tr></sc-for></tbody></table>
+            </div>
+            <div style="flex:2 1 260px;min-width:0;display:flex;flex-direction:column;gap:8px">
+              <h2 style="margin:0;font-size:13px;font-weight:500">Fuites mesurées par l’audit</h2>
+              <sc-for list="{{leaks}}" as="l" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:.5px solid rgba(24,24,27,.08)"><span style="line-height:1.4">{{l.t}}</span><span class="n" style="white-space:nowrap">{{l.v}}</span></div></sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{tRec}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:14px;max-width:760px">
+          <div style="display:flex;align-items:baseline;justify-content:space-between"><h2 style="margin:0;font-size:13px;font-weight:500">Créances par ancienneté · {{d.scope}}</h2><span style="font-size:12px;color:#71706B">TTC, au 01/12/2026</span></div>
+          <table class="t"><thead><tr><th scope="col" style="width:34%;padding-left:0">Ancienneté</th><th scope="col" style="width:22%;text-align:right">Montant</th><th scope="col" style="width:18%;text-align:right">Factures</th><th scope="col" style="width:26%">Part de l’encours</th></tr></thead>
+          <tbody><sc-for list="{{d.aging}}" as="a" hint-placeholder-count="6"><tr><th scope="row" style="padding-left:0"><span style="display:flex;align-items:center;gap:8px"><i style="width:8px;height:8px;border-radius:2px;background:{{a.c}}"></i>{{a.l}}</span></th><td class="n" style="text-align:right">{{a.v}}</td><td class="n" style="text-align:right">{{a.nb}}</td><td><span style="display:flex;align-items:center;gap:8px"><span style="flex:1;height:4px;border-radius:2px;background:#EFEEEA;overflow:hidden"><i style="display:block;height:4px;width:{{a.w}};background:{{a.c}}"></i></span><span class="n" style="font-size:12px;color:#71706B;width:44px;text-align:right">{{a.w}}</span></span></td></tr></sc-for></tbody>
+          <tfoot><tr><th scope="row" style="padding-left:0;font-weight:500">Total</th><td class="n" style="text-align:right;font-weight:500">{{d.unpaid}}</td><td class="n" style="text-align:right;font-weight:500">{{d.nInv}}</td><td><br></td></tr></tfoot></table>
+          <span style="font-size:12.5px;color:#71706B">{{d.zero}}</span>
+        </div>
+      </sc-if>
+    </section>
+
+    <aside aria-label="Octave" style="flex:1 1 320px;max-width:360px;border-left:.5px solid rgba(24,24,27,.08);padding:28px 26px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box;background:#FAFAF8">
+      <div style="display:flex;align-items:center;gap:12px"><span style="width:34px;height:34px;border-radius:50%;background:conic-gradient(from 210deg,#6E9BC3,#ECEBE6,#D4862F,#6E9BC3);display:flex;align-items:center;justify-content:center"><i style="width:12px;height:12px;border-radius:50%;background:#18181B;box-shadow:0 0 0 3px #FAFAF8"></i></span><div style="display:flex;flex-direction:column"><span style="font-weight:500">Octave</span><span style="font-size:12px;color:#71706B">Finance · cite toujours ses sources</span></div></div>
+      <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <span style="font-size:16px;font-weight:500;line-height:1.35">{{sel.t}}</span>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#71706B">Ce que je ferai</span><span style="line-height:1.55">{{sel.how}}</span></div>
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#71706B">Pourquoi</span><span style="line-height:1.55;color:#3F3E3A">{{sel.why}}</span></div>
+          <span class="n" style="font-size:11px;color:#A3A29C">{{sel.src}}</span>
+          <div style="display:flex;gap:8px"><button class="btn p" onClick="{{sel.toggle}}">{{sel.cta}}</button><button class="btn" onClick="{{close}}">Fermer</button></div>
+          <span style="font-size:12px;color:#71706B;line-height:1.5">Je vous montre toujours le premier envoi avant qu’il parte.</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{noSel}}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <p style="margin:0;line-height:1.6;color:#3F3E3A">{{side.msg}}</p>
+          <sc-if value="{{isData}}" hint-placeholder-val="{{ false }}"><button class="btn p" onClick="{{backAct}}" style="align-self:flex-start">Revenir à ce qui vous attend · {{nAct}}</button></sc-if>
+        </div>
+      </sc-if>
+      <div style="margin-top:auto;padding-top:16px;border-top:.5px solid rgba(24,24,27,.1);display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#71706B">Récupéré grâce à Thermos</span><span class="n" style="font-size:20px">0 €</span><span style="font-size:12px;color:#A3A29C">Compté après rapprochement du paiement.</span></div>
+    </aside>
+  </div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={site:'ALL',tab:'dec',sel:null,on:{},done:{},v:{}};}
+  renderVals(){
+    const C=['#A8C3DA','#CFD6D8','#E7C48E','#DC9A52','#C86F36','#A8401F'],L=['Non échu','0 à 30 jours','31 à 60 jours','61 à 90 jours','91 à 180 jours','Plus de 180 jours'];
+    const ag=(v,n,p)=>v.map((x,i)=>({l:L[i],v:x,nb:n[i],w:p[i].toLocaleString('fr-FR')+' %',c:C[i]}));
+    const M=['déc.','janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.'];
+    const F={ALL:[[1378,1433],[1216,1266],[1327,1329],[1681,1175],[1430,1441],[1411,1591],[1235,1224],[1600,1266],[1314,1564],[1581,1421],[1527,1439],[1369,1441]],
+      IDF:[[1026,1126],[1009,1003],[1001,1061],[1345,941],[1107,1103],[1062,1171],[921,907],[1211,1028],[1095,1179],[1332,1173],[1304,1191],[1072,1219]],
+      LYO:[[352,307],[206,262],[325,267],[336,233],[323,338],[348,420],[314,317],[388,238],[219,384],[249,248],[223,247],[296,221]]};
+    const D={
+      ALL:{scope:'Paris et Lyon',unpaid:'3 440 530 €',nInv:'3 772',zero:'692 factures échues depuis plus de 30 jours, pour 535 145 €, n’ont reçu aucune relance.',
+        kpi:[['Encours clients','3 440 530 €','3 772 factures','#18181B'],['Échu','1 935 921 €','56 % de l’encours','#A35A14'],['Plus de 180 jours','714 823 €','risque de perte','#A8401F'],['Trésorerie','310 000 €','découvert : 0 €','#18181B']],
+        aging:ag(['1 504 609 €','646 756 €','325 833 €','90 326 €','158 183 €','714 823 €'],['1 433','710','434','177','257','761'],[43.7,18.8,9.5,2.6,4.6,20.8]),
+        top:[['Maison Doré Nord 29','67 520 €','575 j'],['Primeur Express Bis 92','58 438 €','32 j'],['Hôtel Le Victoria Gare 34','52 838 €','516 j'],['Snack Crêpes & Co Sud 44','41 860 €','3 j'],['Épicerie des Quatre Saisons Gare 20','40 093 €','549 j']],
+        big:['Maison Doré Nord 29','67 520 €','575 jours de retard, 4 relances sans effet. Mise en demeure ou échéancier : c’est à vous de trancher. Je prépare le courrier que vous choisirez.'],
+        gar:['2 réclamations garantie expirent aujourd’hui','404 €','Pièces remplacées le 02/10 sur des équipements encore sous garantie. Kalda : formulaire PDF. Polarys : portail. Le formulaire Kalda est prêt, à signer.'],
+        rel:['Primeur Express Bis 92','58 438 €','Bonjour,\nnotre facture de 58 438 € TTC est arrivée à échéance il y a 32 jours et n’a pas encore été réglée. Pouvez-vous nous indiquer la date de paiement prévue ? Nous restons disponibles pour toute question.\nLe service comptabilité, Brévane'],
+        lot:['97 interventions Paris + 187 Lyon','60 060 €','284 factures préparées à partir des rapports terminés.\nAucune n’a dépassé 6 semaines. Les clients sous contrat sont facturés selon leur formule.'],
+        nGar:'21 dossiers · 5 655 €',r:['692 factures · 535 145 €','284 interventions · 60 060 €','21 dossiers · 5 655 €','625 factures · 94 750 €']},
+      IDF:{scope:'Paris',unpaid:'2 754 877 €',nInv:'2 875',zero:'504 factures échues depuis plus de 30 jours, pour 408 982 €, n’ont reçu aucune relance.',
+        kpi:[['Encours clients','2 754 877 €','2 875 factures','#18181B'],['Échu','1 515 223 €','55 % de l’encours','#A35A14'],['Plus de 180 jours','526 844 €','risque de perte','#A8401F'],['Trésorerie','310 000 €','consolidée','#18181B']],
+        aging:ag(['1 239 655 €','575 485 €','256 337 €','61 351 €','95 206 €','526 844 €'],['1 082','574','326','135','184','574'],[45.0,20.9,9.3,2.2,3.5,19.1]),
+        top:[['Maison Doré Nord 29','67 520 €','575 j'],['Primeur Express Bis 92','58 438 €','32 j'],['Snack Crêpes & Co Sud 44','41 860 €','3 j'],['Épicerie des Quatre Saisons Gare 20','40 093 €','549 j'],['Café Le Royal Sud 70','30 476 €','11 j']],
+        big:['Maison Doré Nord 29','67 520 €','575 jours de retard, 4 relances sans effet. Mise en demeure ou échéancier : c’est à vous de trancher. Je prépare le courrier que vous choisirez.'],
+        gar:['2 réclamations garantie expirent aujourd’hui','404 €','Pièces remplacées le 02/10 sur des équipements encore sous garantie. Kalda : formulaire PDF. Polarys : portail. Le formulaire Kalda est prêt, à signer.'],
+        rel:['Primeur Express Bis 92','58 438 €','Bonjour,\nnotre facture de 58 438 € TTC est arrivée à échéance il y a 32 jours et n’a pas encore été réglée. Pouvez-vous nous indiquer la date de paiement prévue ? Nous restons disponibles pour toute question.\nLe service comptabilité, Brévane'],
+        lot:['97 interventions Paris','23 944 €','97 factures préparées à partir des rapports de l’appli terrain.\nAucune n’a dépassé 6 semaines.'],
+        r:['504 factures · 408 982 €','97 interventions · 23 944 €','16 dossiers','190 factures · 29 840 €']},
+      LYO:{scope:'Lyon',unpaid:'685 654 €',nInv:'897',zero:'188 factures échues depuis plus de 30 jours, pour 126 163 €, n’ont reçu aucune relance.',
+        kpi:[['Encours clients','685 654 €','897 factures','#18181B'],['Échu','420 700 €','61 % de l’encours','#A35A14'],['Plus de 180 jours','187 979 €','27 % de l’encours','#A8401F'],['Trésorerie','310 000 €','consolidée','#18181B']],
+        aging:ag(['264 954 €','71 271 €','69 497 €','28 975 €','62 978 €','187 979 €'],['351','136','108','42','73','187'],[38.6,10.4,10.1,4.2,9.2,27.4]),
+        top:[['Hôtel Le Victoria Gare 34','52 838 €','516 j'],['Le Sushi Zen Nord 23','40 039 €','583 j'],['Épicerie des Quatre Saisons Gare 83','22 648 €','417 j'],['L’Atelier Bouchon Sud 64','16 341 €','331 j'],['Marché Fraîcheur II 65','16 193 €','575 j']],
+        big:['Hôtel Le Victoria Gare 34','52 838 €','516 jours de retard, 4 relances sans effet. Mise en demeure ou échéancier : c’est à vous de trancher. Je prépare le courrier que vous choisirez.'],
+        gar:['1 réclamation garantie expire le 20 décembre','309 €','Inoxa REGUL-INO-100 (LY26-5930), formulaire distributeur. Le formulaire est prêt, à signer.'],
+        rel:['L’Atelier Bouchon Sud 64','16 341 €','Bonjour,\nnos factures, pour 16 341 € TTC, restent impayées, la plus ancienne depuis 331 jours, sans qu’aucune relance vous ait été envoyée. Pouvez-vous nous indiquer quand le règlement est prévu ?\nLe service comptabilité, Brévane'],
+        lot:['187 interventions Lyon','36 116 €','187 factures préparées à partir des bons saisis.\nAucune n’a dépassé 6 semaines. Les clients sous contrat sont facturés selon leur formule.'],
+        r:['188 factures · 126 163 €','187 interventions · 36 116 €','5 dossiers','435 factures · 64 910 €']}
+    };
+    const s=this.state.site,d=D[s],tab=this.state.tab;
+    const dec=[['g',d.gar[0],d.gar[1],d.gar[2],'#C86F36','garanties_constructeur · pieces_utilisees'],['b',d.big[0],d.big[1],d.big[2],'#A8401F','factures · relances']].map(([id,t,v,s2,c,src])=>{const dn=!!this.state.done[s+id];return {t,v,s:s2,c,src,op:dn?'.45':'1',bcls:dn?'btn':'btn p',bl:dn?'Traité · annuler':'Marquer comme traité',tog:()=>this.setState({done:{...this.state.done,[s+id]:!dn}})};});
+    const val=[['r','Relance',d.rel[0],d.rel[1],d.rel[2],'Premier courriel d’une séquence de trois.'],['f','Lot de factures',d.lot[0],d.lot[1],d.lot[2],'Envoyées dans Sage / EBP après validation.']].map(([id,kind,t,v,body,note])=>{const ok=!!this.state.v[s+id];return {kind,t,v,body,note:ok?'Validé : Octave l’enverra.':note,op:ok?'.55':'1',bcls:ok?'btn':'btn p',bl:ok?'Validé · annuler':'Valider',tog:()=>this.setState({v:{...this.state.v,[s+id]:!ok}})};});
+    const R=[
+      {id:'rel',t:'Relancer les factures échues',how:'Envoyer trois courriels espacés, au ton adapté au montant et à l’historique, puis vous signaler ceux qui ne répondent pas.',why:'Une seule personne gère le recouvrement des deux agences. Les factures jamais relancées sont payées en moyenne 50 jours en retard.',src:'factures_idf_sage · factures_lyon_ebp'},
+      {id:'fac',t:'Facturer avant la clôture',how:'Préparer chaque jour les factures des interventions terminées et vous les soumettre en lot.',why:'Passé 6 semaines, une intervention n’est plus facturée. Lyon perd ainsi environ 8 % de ce qu’elle fait.',src:'interventions · factures'},
+      {id:'gar',t:'Réclamer les garanties fabricants',how:'Repérer les pièces changées sous garantie, remplir le portail ou le formulaire du fabricant et suivre l’avoir.',why:'79 réclamations déposées sur 281 éligibles en deux ans. Inoxa : 9 %.',src:'pieces_utilisees · parc_equipements · garanties_constructeur'},
+      {id:'avo',t:'Contrôler les factures des clients sous contrat',how:'Comparer chaque facture au contrat avant envoi et bloquer celles qui facturent une prestation couverte.',why:'Lyon ne voit pas les contrats gérés à Paris, d’où des litiges « je suis sous contrat » chaque semaine.',src:'factures · contrats_maintenance'}];
+    const rt=R.map((r,i)=>{const on=!!this.state.on[r.id],sl=this.state.sel===r.id;return {...r,scope:d.r[i],st:on?'Confiée':'À confier',stc:on?'#3D6E96':'#A3A29C',swbg:on?'#3D6E96':'#DAD9D4',swl:on?'14px':'2px',bg:sl?'#F1F0EC':'transparent',pick:()=>this.setState({sel:sl?null:r.id}),toggle:()=>this.setState({on:{...this.state.on,[r.id]:!on}}),cta:on?'Reprendre la main':'Confier à Octave'};});
+    const nOn=rt.filter(r=>r.st==='Confiée').length, nDec=dec.filter(x=>x.op==='1').length, nVal=val.filter(x=>x.op==='1').length;
+    const f=F[s],mx=Math.max(...f.flat()),k=165/mx,thr=s==='ALL'?150:100;
+    const bars=f.map(([a,b],i)=>{const x=8+i*62;return {x,tx:x+19,m:M[i],y:180-a*k,h:a*k,ey:180-b*k-1.5,fill:(a-b)>thr?'#E7B57A':'#DCDBD5'};});
+    const mk=(id,label,n,act)=>({label,n:String(n),cls:tab===id?'tab on':'tab',sel:tab===id?'true':'false',cb:n>0?'#F4E3CF':'#EFEEEA',cf:n>0?'#8A4B12':'#71706B',pick:()=>this.setState({tab:id,sel:null})});
+    const heads={dec:['À décider','Deux sujets demandent votre jugement. Le reste, Octave le prépare.'],val:['À valider','Octave a préparé ces envois. Ils partent quand vous les validez.'],rt:['Confié aux agents','Ce qu’Octave fait seul, une fois que vous le lui confiez.']};
+    const isData=tab==='dash'||tab==='rec', sel=rt.find(r=>r.id===this.state.sel);
+    return {d:{...d,top:d.top.map(r=>({nom:r[0],du:r[1],retard:r[2],rc:parseInt(r[2])>180?'#A8401F':'#18181B'}))},dec,val,rt,bars,
+      leaks:[{t:'Interventions jamais facturées à Lyon',v:'≈ 70 k€/an'},{t:'Pièces posées absentes des factures lyonnaises',v:'≈ 55 k€/an'},{t:'Clients sous contrat facturés à tort (12 mois)',v:'94 750 €'},{t:'Garanties fabricants non réclamées',v:'≈ 20 k€/an'}],
+      actTabs:[mk('dec','À décider',nDec),mk('val','À valider',nVal),mk('rt','Confié aux agents',nOn+'/4')].map(t=>t.label==='Confié aux agents'?{...t,cb:'#E3ECF4',cf:'#2E4A63'}:t),
+      dataTabs:[['dash','Tableau de bord'],['rec','Créances']].map(([id,l])=>({label:l,cls:tab===id?'tab on':'tab',sel:tab===id?'true':'false',pick:()=>this.setState({tab:id,sel:null})})),
+      isAct:!isData,head:heads[tab]?{k:heads[tab][0],t:heads[tab][1]}:{k:'',t:''},tDec:tab==='dec',tVal:tab==='val',tRt:tab==='rt',tDash:tab==='dash',tRec:tab==='rec',isData,
+      nAct:String(nDec+nVal),hasSel:!!sel&&tab==='rt',noSel:!(sel&&tab==='rt'),sel:sel||{},close:()=>this.setState({sel:null}),backAct:()=>this.setState({tab:'dec'}),
+      side:{msg:isData?'Vous êtes dans les données. Tout est consultable ici, mais rien n’y est à faire : ce qui demande une action reste dans les onglets de gauche.':'J’ai rapproché 41 324 factures et 54 219 interventions des deux agences. Je prépare les envois et je fais le répétitif ; vous gardez les décisions et la validation.'},
+      sites:[['ALL','Consolidé'],['IDF','Paris'],['LYO','Lyon']].map(([k2,l])=>({label:l,cls:k2===s?'seg on':'seg',pick:()=>this.setState({site:k2})}))};
+  }
+}
+</script>
+</body>
+</html>

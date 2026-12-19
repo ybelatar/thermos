@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Thermos · Clients · Direction Calme</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F1F0EC}
+.n{font-family:'Geist Mono',monospace;font-variant-numeric:tabular-nums;letter-spacing:-0.03em}
+.nav{display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:7px;font-size:13.5px;color:#55544F;text-decoration:none}
+.nav:hover{background:rgba(24,24,27,.045)}
+.tab{position:relative;height:36px;padding:0 14px;font:inherit;font-size:13px;color:#71706B;border:0;background:none;cursor:pointer;border-radius:9px 9px 0 0}
+.tab:hover{color:#18181B}
+.tab.on{background:#FCFCFA;color:#18181B;font-weight:500}
+.tab.on::before,.tab.on::after{content:"";position:absolute;bottom:0;width:10px;height:10px}
+.tab.on::before{left:-10px;background:radial-gradient(circle at 0 0,transparent 9.5px,#FCFCFA 10px)}
+.tab.on::after{right:-10px;background:radial-gradient(circle at 100% 0,transparent 9.5px,#FCFCFA 10px)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 9px;border-radius:6px;background:#F1F0EC;font-size:12px;color:#3F3E3A}
+.btn{font:inherit;font-size:12.5px;height:30px;padding:0 12px;border-radius:7px;cursor:pointer;border:0;background:#EFEEEA;color:#18181B;white-space:nowrap}
+.btn.p{background:#18181B;color:#FCFCFA}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t th,.t td{border-bottom:.5px solid rgba(24,24,27,.08);padding:0 12px;height:44px;font-size:13px;text-align:left;font-weight:400;white-space:nowrap}
+.t thead th{height:34px;font-size:12px;color:#71706B;border-bottom:.5px solid rgba(24,24,27,.12)}
+.t tbody tr{cursor:pointer}
+.t tbody th{white-space:normal;padding-top:6px;padding-bottom:6px}
+.t tbody tr:hover td,.t tbody tr:hover th{background:#F7F6F3}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:1080px;font-family:Geist,system-ui,sans-serif;color:#18181B;background:#F1F0EC;font-size:13.5px">
+<aside style="flex:0 0 236px;padding:14px 10px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box">
+  <div style="display:flex;align-items:center;gap:9px;padding:4px 10px 0"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><defs><linearGradient id="k2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#6E9BC3"/><stop offset="1" stop-color="#D4862F"/></linearGradient></defs><circle cx="11" cy="11" r="8.5" fill="none" stroke="url(#k2)" stroke-width="3"/><circle cx="11" cy="11" r="2.6" fill="#18181B"/></svg><strong style="font-size:14px;font-weight:600">Thermos</strong></div>
+  <button style="font:inherit;display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:8px;border:0;background:#E8E7E2;color:#71706B;font-size:13px;cursor:pointer;margin:0 2px">Chercher ou demander<span class="n" style="margin-left:auto;font-size:11px">⌘K</span></button>
+  <nav aria-label="Départements" style="display:flex;flex-direction:column;gap:1px">
+    <a class="nav" href="Calme.dc.html"><span style="width:16px;height:16px;border-radius:50%;background:conic-gradient(#6E9BC3,#D4862F,#6E9BC3)"></span>Finance<span style="margin-left:auto;font-size:11.5px;color:#A3A29C">Octave</span></a>
+    <a class="nav" href="#" style="background:#FCFCFA;color:#18181B;font-weight:500;box-shadow:0 0 0 .5px rgba(24,24,27,.1)"><span style="width:16px;height:16px;display:flex;align-items:center"><i style="width:10px;height:10px;border-radius:50%;background:#6E9BC3"></i><i style="width:10px;height:10px;border-radius:50%;background:#A9C4DB;margin-left:-4px"></i></span>Clients<span style="margin-left:auto;font-size:11.5px;color:#71706B">Lise</span></a>
+    <a class="nav" href="Interventions.dc.html"><span style="width:16px;height:16px;display:flex;align-items:center;justify-content:center"><i style="width:11px;height:11px;border-radius:3px;background:#8FA98B"></i></span>Interventions<span style="margin-left:auto;font-size:11.5px;color:#A3A29C">Gaspard</span></a>
+    <a class="nav" href="Equipes.dc.html"><span style="width:16px;height:16px;display:flex;align-items:center;justify-content:center"><i style="width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid #B39DC2"></i></span>Équipes<span style="margin-left:auto;font-size:11.5px;color:#A3A29C">Maud</span></a>
+    <a class="nav" href="Messages.dc.html"><span style="width:16px;height:16px;display:flex;align-items:center;justify-content:center"><i style="width:12px;height:8px;border-radius:4px;background:#C8A76B"></i></span>Messages<span style="margin-left:auto;font-size:11.5px;color:#A3A29C">Elie</span></a>
+  </nav>
+  <div style="display:flex;flex-direction:column;gap:1px"><span style="font-size:11.5px;color:#A3A29C;padding:0 10px 6px">Vues enregistrées</span><a class="nav" href="#" style="font-size:13px">Grands comptes</a><a class="nav" href="#" style="font-size:13px">Lyon · sans contrat</a></div>
+</aside>
+<main style="flex:999 1 900px;min-width:0;display:flex;flex-direction:column;padding:8px 10px 10px 0">
+  <div style="display:flex;align-items:flex-end;padding-left:10px"><div role="tablist" aria-label="Clients" style="display:flex;align-items:flex-end;gap:2px;flex-wrap:wrap"><sc-for list="{{views}}" as="v" hint-placeholder-count="2"><button class="{{v.cls}}" role="tab" aria-selected="{{v.sel}}" onClick="{{v.pick}}">{{v.label}}<span class="n" style="min-width:18px;height:18px;padding:0 5px;border-radius:9px;font-size:11px;display:inline-flex;align-items:center;justify-content:center;margin-left:7px;background:#E3ECF4;color:#2E4A63">{{v.count}}</span></button></sc-for><span style="width:1px;height:18px;background:rgba(24,24,27,.14);margin:0 10px 10px" aria-hidden="true"></span><button class="{{allTab.cls}}" role="tab" aria-selected="{{allTab.sel}}" onClick="{{allTab.pick}}">Tous les comptes<span class="n" style="font-size:11.5px;color:#A3A29C;margin-left:7px">5 381</span></button></div></div>
+  <div style="flex:1;background:#FCFCFA;border-radius:12px;box-shadow:0 0 0 .5px rgba(24,24,27,.08),0 20px 50px -30px rgba(24,24,27,.3);display:flex;flex-wrap:wrap;overflow:hidden">
+    <section style="flex:999 1 600px;min-width:0;display:flex;flex-direction:column;box-sizing:border-box">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 20px;border-bottom:.5px solid rgba(24,24,27,.08)">
+        <sc-for list="{{v.chips}}" as="c" hint-placeholder-count="3"><span class="chip">{{c}}</span></sc-for>
+        <span style="margin-left:auto;font-size:12px;color:#71706B">{{v.note}}</span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;padding:14px 20px;background:#F7F9FB;border-bottom:.5px solid rgba(24,24,27,.06)">
+        <span style="width:22px;height:22px;flex:0 0 22px;display:flex;align-items:center"><i style="width:14px;height:14px;border-radius:50%;background:#6E9BC3"></i><i style="width:14px;height:14px;border-radius:50%;background:#A9C4DB;margin-left:-6px"></i></span>
+        <span style="font-size:13px;color:#2E4A63;line-height:1.5">{{v.lise}}</span>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="t">
+          <thead><tr><th scope="col" style="width:34%">Client</th><th scope="col" style="width:16%">{{v.h2}}</th><th scope="col" style="width:12%;text-align:right">Pannes 12 m</th><th scope="col" style="width:14%;text-align:{{v.al}}">{{v.h4}}</th><th scope="col" style="width:12%;text-align:{{v.al}}">{{v.h5}}</th><th scope="col" style="width:12%">Lise</th></tr></thead>
+          <tbody>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="8"><tr onClick="{{r.pick}}"><th scope="row" style="background:{{r.bg}}"><span style="display:flex;align-items:center;gap:10px"><span style="width:22px;height:22px;border-radius:6px;background:{{r.av}};color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">{{r.ini}}</span><span style="display:flex;flex-direction:column;gap:1px"><span style="font-weight:500">{{r.nom}}</span><span style="font-size:11.5px;color:#71706B">{{r.ville}}</span></span></span></th><td style="background:{{r.bg}}"><span class="chip" style="height:22px">{{r.c2}}</span></td><td class="n" style="text-align:right;background:{{r.bg}}">{{r.pannes}}</td><td class="{{r.c4cls}}" style="text-align:{{r.c4al}};background:{{r.bg}}">{{r.c4}}</td><td class="{{r.c5cls}}" style="text-align:{{r.c5al}};background:{{r.bg}}">{{r.c5}}</td><td style="background:{{r.bg}};font-size:12px;color:{{r.lc}}">{{r.ls}}</td></tr></sc-for>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <aside aria-label="Fiche client" style="flex:1 1 340px;max-width:380px;border-left:.5px solid rgba(24,24,27,.08);background:#FAFAF8;padding:24px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box">
+      <div style="display:flex;align-items:center;gap:12px"><span style="width:36px;height:36px;border-radius:9px;background:{{s.av}};color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center">{{s.ini}}</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:15px;font-weight:500">{{s.nom}}</span><span class="n" style="font-size:11.5px;color:#71706B">{{s.id}}</span></div></div>
+      <dl style="margin:0;display:grid;grid-template-columns:120px minmax(0,1fr);row-gap:10px;font-size:13px">
+        <sc-for list="{{s.attrs}}" as="a" hint-placeholder-count="5"><dt style="color:#71706B">{{a.k}}</dt><dd style="margin:0">{{a.v}}</dd></sc-for>
+      </dl>
+      <sc-if value="{{isAct}}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:10px;background:#FCFCFA;box-shadow:0 0 0 .5px rgba(24,24,27,.1)">
+        <span style="font-size:12px;color:#71706B">Brouillon préparé par Lise</span>
+        <p style="margin:0;font-size:13px;line-height:1.6;color:#2B2A27">{{s.draft}}</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center"><button class="{{s.bcls}}" onClick="{{s.ok}}">{{s.bl}}</button><span style="font-size:12px;color:#71706B">{{s.after}}</span></div>
+      </sc-if>
+      <sc-if value="{{isData}}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:10px;background:#F7F9FB">
+        <span style="font-size:13px;line-height:1.55;color:#2E4A63">{{s.hint}}</span>
+        <button class="btn p" onClick="{{s.goAct}}" style="align-self:flex-start">Ouvrir dans les actions</button>
+      </div>
+      </sc-if>
+    </aside>
+  </div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={view:'up',sel:0,ok:{}};}
+  renderVals(){
+    const REP={E009:'Stéphane Julien',E010:'Sophie Diallo',E011:'Franck Maillard',E013:'Bruno Guillot',E019:'Romain Guillaume'};
+    const fmt=x=>Number(x).toLocaleString('fr-FR')+' €';
+    const UP=[['CLI-12950','Cuisine centrale Parc Tertiaire','Restauration collective','Montreuil','E011',17,6381,12,2210],['CLI-15011','Hôtel Ambre Nord 31','Hôtel','Paris 8e','E009',10,6022,13,2320],['CLI-18703','Cuisine centrale Les Glycines II 53','Restauration collective','Asnières-sur-Seine','E013',16,5860,18,2870],['CLI-19090','Cuisine centrale Tour Horizon Centre 57','Restauration collective','Versailles','E011',14,5387,20,3090],['CLI-15396','Cuisine centrale Campus Nord Bis 86','Restauration collective','Paris 18e','E011',10,5165,12,2210],['CLI-15224','Le Petit des Sports Sud 24','Café-bar-brasserie','Montreuil','E011',8,5050,5,1440],['CLI-10314','Hôtels Ondine Montreuil','Hôtel','Montreuil','E019',14,4971,17,2760],['CLI-15472','Hôtel Ambre Gare 64','Hôtel','Paris 8e','E010',18,4856,12,2210]];
+    const LP=[['CLI-12213','Le Bistrot des Artistes','Premium',2680,'31/08/2026',6],['CLI-10403','Resto’Campus Paris-19e 25','Confort',2660,'31/07/2026',13],['CLI-21549','L’Atelier Marcel Centre 53','Premium',2390,'31/08/2026',6],['CLI-18280','Brasserie de l’Église Centre 94','Premium',2130,'31/07/2026',5],['CLI-15617','Restaurant d’entreprise Les Glycines Sud 10','Confort',2120,'31/07/2026',8],['CLI-15765','Le Pain du Quartier Nord 68','Premium',2120,'31/07/2026',3]];
+    const AV=['#5E7F9C','#8C7A5B','#6F8C6B','#8A6E8F','#9C6B4E','#5B6E7A','#7A8C9E','#9A8455'];
+    const ini=n=>n.replace(/^(Cuisine centrale|Hôtels?|Le|La|L’|Restaurant d’entreprise|Resto’)\s*/,'').charAt(0).toUpperCase();
+    const v=this.state.view, up=v==='up', all=v==='all';
+    const ALLR=[...UP.map((r,i)=>({id:r[0],nom:r[1],c2:'Aucun contrat',ville:r[3],rep:REP[r[4]],pannes:r[5],c4:REP[r[4]],c5:'Paris',m:r[7],src:'up',ix:i,raw:r})),...LP.map((r,i)=>({id:r[0],nom:r[1],c2:r[2]+' échu',ville:'Fin le '+r[4],rep:'—',pannes:r[5],c4:'Gestion des contrats',c5:'Paris',src:'lp',ix:i,raw:r}))];
+    const base=all?ALLR:up?UP.map(r=>({id:r[0],nom:r[1],c2:r[2],ville:r[3],rep:REP[r[4]],pannes:r[5],c4:fmt(r[6]),c5:fmt(r[8]),m:r[7],raw:r})):LP.map(r=>({id:r[0],nom:r[1],c2:r[2],ville:'Échu le '+r[4],rep:'—',pannes:r[5],c4:fmt(r[3]),c5:r[4],raw:r}));
+    const sel=Math.min(this.state.sel,base.length-1);
+    const rows=base.map((r,i)=>{const ok=!!this.state.ok[v+r.id];return {...r,ini:ini(r.nom),av:AV[i%8],bg:i===sel?'#F1F0EC':'transparent',ls:all?(r.src==='up'?'Proposition prête':'Renouvellement prêt'):ok?'Validé':'Brouillon prêt',lc:ok?'#3D6E96':'#71706B',c4cls:all?'':'n',c5cls:all?'':'n',c4al:all?'left':'right',c5al:all?'left':'right',pick:()=>this.setState({sel:i})};});
+    const r=rows[sel], ok=!!this.state.ok[v+r.id];
+    const s={...r,
+      attrs:all?[{k:'Contrat',v:r.c2},{k:'Ville',v:r.ville},{k:'Suivi',v:r.c4},{k:'Pannes 12 m',v:String(r.pannes)},{k:'Agence',v:r.c5}]:up?[{k:'Segment',v:r.c2},{k:'Ville',v:r.ville},{k:'Commercial',v:r.rep},{k:'Équipements',v:String(r.m)},{k:'Contrat',v:'Aucun'}]:[{k:'Ancienne formule',v:r.c2},{k:'Prix annuel HT',v:r.c4},{k:'Fin du contrat',v:r.c5},{k:'Renouvellement',v:'Exprès, proposition non envoyée'},{k:'Pannes 12 m',v:String(r.pannes)}],
+      draft:up?'Bonjour, en douze mois nous sommes intervenus '+r.pannes+' fois chez vous pour des dépannages, réglés '+r.c4+' HT. Un contrat Confort pour vos '+r.m+' équipements inclut le déplacement et la main-d’œuvre de chaque dépannage, deux visites préventives par an et une intervention sous 24 heures ouvrées, pour '+r.c5+' HT par an. Puis-je vous l’envoyer ?':'Bonjour, votre contrat '+r.c2+' a pris fin le '+r.c5+' et nous ne vous avons pas envoyé la proposition de renouvellement : c’est notre oubli. Nous sommes intervenus '+r.pannes+' fois chez vous en douze mois. Voici la proposition pour reprendre votre couverture dès ce mois-ci.',
+      bcls:ok?'btn':'btn p',bl:ok?'Validé · annuler':'Valider le brouillon',ok:()=>this.setState({ok:{...this.state.ok,[v+r.id]:!ok}}),
+      hint:all?(r.src==='up'?'Lise a préparé une proposition Confort pour ce client. Elle attend votre validation.':'Lise a rédigé le courrier de renouvellement. Il attend votre validation.'):'',goAct:()=>all?this.setState({view:r.src,sel:r.ix}):null,
+      after:ok?'Lise l’enverra au nom de '+(up?r.rep:'la gestion des contrats')+'.':'Rien n’est envoyé sans validation.'};
+    const V={up:{chips:['Agence : Paris','Contrat : aucun','Pannes 12 m ≥ 3'],note:'8 propositions prêtes sur 1 521 comptes concernés, triées par montant payé',h2:'Segment',h4:'Payé en dépannage',h5:'Confort au tarif',
+        lise:'Ces comptes n’ont pas de contrat et ont eu au moins trois pannes en douze mois. J’ai préparé une proposition Confort pour chacun, au tarif 2026 et selon leur nombre d’équipements.'},
+      lp:{chips:['Statut : échu non renouvelé','Fin ≥ 06/2026'],note:'6 courriers prêts · 223 contrats échus sur les deux agences',h2:'Formule',h4:'Prix annuel HT',h5:'Fin',
+        lise:'Ces contrats exigeaient une proposition de renouvellement qui n’est jamais partie. Les clients ont continué d’appeler pour des pannes. J’ai rédigé un courrier de renouvellement pour chacun.'},
+      all:{chips:['Agence : Paris','Avec action en attente'],note:'Aperçu : 14 comptes sur 5 381 (Sellsy + EBP)',h2:'Contrat',h4:'Suivi par',h5:'Agence',lise:'Vue données : toutes les fiches, sans rien à faire ici. Les comptes qui attendent une décision de votre part sont dans les onglets d’action.'}}[v];
+    V.al=all?'left':'right';
+    return {rows,s,v:V,isAct:!all,isData:all,allTab:{cls:all?'tab on':'tab',sel:all?'true':'false',pick:()=>this.setState({view:'all',sel:0})},views:[['up','Propositions à valider','8'],['lp','Renouvellements à valider','6']].map(([k,l,c])=>({label:l,count:c,cls:k===v?'tab on':'tab',sel:k===v?'true':'false',pick:()=>this.setState({view:k,sel:0})}))};
+  }
+}
+</script>
+</body>
+</html>

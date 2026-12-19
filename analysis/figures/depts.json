@@ -1,0 +1,420 @@
+{
+"conflicts": [
+[
+"Mathieu Chevalier",
+"2026-12-01",
+"08:00-10:00",
+[
+[
+"PLAN-2026-0064",
+"P1",
+"planifiee",
+"Le Saigon Bis 8",
+"revisite"
+],
+[
+"PLAN-2026-0147",
+"P1",
+"en_cours",
+"Snack Burger Station",
+"depannage"
+]
+]
+],
+[
+"Inès Rey",
+"2026-12-01",
+"08:00-10:00",
+[
+[
+"PLAN-2026-0140",
+"P3",
+"planifiee",
+"Marché Frais Express Paris-2e",
+"preventive"
+],
+[
+"PLAN-2026-0154",
+"P1",
+"en_cours",
+"Café Le Valmy Centre 36",
+"depannage"
+]
+]
+],
+[
+"Julien Dufour",
+"2026-12-01",
+"10:00-12:00",
+[
+[
+"PLAN-2026-0028",
+"P2",
+"planifiee",
+"Laboratoire Fine Bouche Nord 29",
+"revisite"
+],
+[
+"PLAN-2026-0030",
+"P1",
+"planifiee",
+"Hôtel Le du Parc Nord 68",
+"revisite"
+],
+[
+"PLAN-2026-0148",
+"P1",
+"en_cours",
+"Café de la Mairie",
+"depannage"
+]
+]
+],
+[
+"Amandine Gaillard",
+"2026-12-01",
+"15:30-17:30",
+[
+[
+"PLAN-2026-0133",
+"P3",
+"planifiee",
+"Collectivia Saint-Germain-en-Laye",
+"preventive"
+],
+[
+"PLAN-2026-0159",
+"P1",
+"planifiee",
+"Le Le Rostand Centre 97",
+"depannage"
+]
+]
+],
+[
+"Maxime Dupuis",
+"2026-12-02",
+"08:00-10:00",
+[
+[
+"PLAN-2026-0035",
+"P2",
+"planifiee",
+"Boulangerie Saint-Martin Gare 4",
+"revisite"
+],
+[
+"PLAN-2026-0141",
+"P1",
+"planifiee",
+"Le des Amis Bis 11",
+"depannage"
+]
+]
+],
+[
+"Pascal Denis",
+"2026-12-02",
+"10:00-12:00",
+[
+[
+"PLAN-2026-0046",
+"P1",
+"planifiee",
+"Le Zinc Le Valmy Sud 13",
+"revisite"
+],
+[
+"PLAN-2026-0082",
+"P3",
+"planifiee",
+"Café du Théâtre Bis 42",
+"revisite"
+]
+]
+]
+],
+"n_conf": 14,
+"assigned_absent": [],
+"idle_d1": [
+16,
+[
+"Maxime Carre",
+"Claire Brunet",
+"Alexis Rodriguez",
+"Enzo Moreau",
+"Anthony Henry",
+"Maxime Bourgeois"
+]
+],
+"wait": [
+43,
+{
+"Vénissieux": 6,
+"Gennevilliers": 37
+},
+[
+[
+"PLAN-2026-0080",
+"2026-12-03",
+"Hôtels Ondine Lyon-3e",
+"POMPE-INO-135",
+"P1",
+"Vénissieux"
+],
+[
+"PLAN-2026-0018",
+"2026-12-03",
+"Le Bistrot Sakura Sud 95",
+"GENVA-THE-114",
+"P1",
+"Gennevilliers"
+],
+[
+"PLAN-2026-0037",
+"2026-12-03",
+"La Rital Centre 81",
+"VEVAP-POL-100",
+"P2",
+"Gennevilliers"
+],
+[
+"PLAN-2026-0047",
+"2026-12-03",
+"La Olivier II 62",
+"GENVA-VUL-100",
+"P1",
+"Gennevilliers"
+],
+[
+"PLAN-2026-0085",
+"2026-12-03",
+"Self EHPAD Les Tilleuls Bis 46",
+"REGUL-INO-100",
+"P1",
+"Gennevilliers"
+],
+[
+"PLAN-2026-0025",
+"2026-12-03",
+"Maison Doré Nord 62",
+"REGUL-INO-100",
+"P1",
+"Gennevilliers"
+]
+]
+],
+"d1": [
+[
+"08:00-10:00",
+"Pizzeria Fratelli Paris-15e",
+"revisite",
+"P1",
+"Stéphane Paris",
+"planifiee",
+"Gennevilliers"
+],
+[
+"08:00-10:00",
+"Le Saigon Bis 8",
+"revisite",
+"P1",
+"Mathieu Chevalier",
+"planifiee",
+"Gennevilliers"
+],
+[
+"08:00-10:00",
+"Bar de la Mairie Bis 63",
+"revisite",
+"P1",
+"Romain Maillard",
+"planifiee",
+"Vénissieux"
+],
+[
+"08:00-10:00",
+"Le Petit Le Terminus Sud 91",
+"preventive",
+"P3",
+"Dylan Deschamps",
+"planifiee",
+"Vénissieux"
+],
+[
+"08:00-10:00",
+"Marché Frais Express Paris-2e",
+"preventive",
+"P3",
+"Inès Rey",
+"planifiee",
+"Gennevilliers"
+],
+[
+"08:00-10:00",
+"Le Bistrot Saigon Nord 9",
+"depannage",
+"P2",
+"Sandrine Henry",
+"en_cours",
+"Gennevilliers"
+],
+[
+"08:00-10:00",
+"La Olivier",
+"depannage",
+"P1",
+"Sarah Carre",
+"en_cours",
+"Gennevilliers"
+],
+[
+"08:00-10:00",
+"Snack Burger Station",
+"depannage",
+"P1",
+"Mathieu Chevalier",
+"en_cours",
+"Gennevilliers"
+],
+[
+"08:00-10:00",
+"Le Kebab Istanbul Nord 21",
+"depannage",
+"P1",
+"Thomas Huet",
+"en_cours",
+"Gennevilliers"
+],
+[
+"08:00-10:00",
+"Café du Commerce Centre 73",
+"depannage",
+"P2",
+"Julien Dufour",
+"en_cours",
+"Gennevilliers"
+]
+],
+"week": {
+"Gennevilliers|planifiee": 90,
+"Vénissieux|planifiee": 41,
+"Gennevilliers|en_cours": 16,
+"Vénissieux|en_attente_piece": 6,
+"Gennevilliers|en_attente_piece": 37
+},
+"week_prio": {
+"P1": 68,
+"P3": 61,
+"P2": 61
+},
+"hc": {
+"Gennevilliers": 117,
+"Vénissieux": 33
+},
+"leavers": [
+10,
+[
+[
+"Technicien frigoriste",
+7
+],
+[
+"Technicien cuisine professionnelle",
+3
+]
+]
+],
+"dup_ini": {
+"LMA": [
+"Lucas Maillard (confirmé)",
+"Laurent Maillard (confirmé)"
+],
+"DDE": [
+"David Deschamps (senior)",
+"Dylan Deschamps (confirmé)"
+]
+},
+"roster_d1": {
+"Gennevilliers|travail": 40,
+"Gennevilliers|conge": 3,
+"Gennevilliers|formation": 1,
+"Vénissieux|travail": 15,
+"Vénissieux|conge": 3
+},
+"levels": {
+"Gennevilliers|junior": 13,
+"Gennevilliers|senior": 18,
+"Gennevilliers|confirmé": 13,
+"Vénissieux|confirmé": 7,
+"Vénissieux|senior": 6,
+"Vénissieux|junior": 5
+},
+"mail2w": {
+"new_breakdown": 108,
+"quote_request": 22,
+"chase_part_revisit": 20,
+"chase_complaint_contract": 11,
+"invoice_dispute_sous_contrat": 9,
+"chase_eta": 9,
+"lost_to_competitor": 4,
+"quote_chase_threat": 3,
+"warranty_reply_refused": 1,
+"contract_lapsed_surprise": 1
+},
+"samples": [
+[
+"chase_eta",
+"2026-11-28T18:51",
+"sav-lyon@brevane-fc.fr",
+"Toujours personne",
+"Bonjour, toujours personne pour l'extraction. On perd de la marchandise. Merci de me rappeler."
+],
+[
+"chase_eta",
+"2026-11-29T08:05",
+"sav@brevane-fc.fr",
+"relance intervention",
+"Bonjour, toujours personne pour la vitrine. On perd de la marchandise. Merci de me rappeler."
+],
+[
+"invoice_dispute_sous_contrat",
+"2026-11-28T09:30",
+"compta@brevane-fc.fr",
+"Facture LY-F2026-04055 — erreur",
+"Encore une facture de déplacement alors qu'on a un contrat. Merci de corriger."
+],
+[
+"invoice_dispute_sous_contrat",
+"2026-12-01T09:29",
+"compta@brevane-fc.fr",
+"Facture LY-F2026-03811 — erreur",
+"Encore une facture de déplacement alors qu'on a un contrat. Merci de corriger."
+],
+[
+"new_breakdown",
+"2026-11-30T10:45",
+"sav@brevane-fc.fr",
+"Demande d'intervention",
+"Bonjour le groupe froid : la porte ne tient plus Nathalie Moreau"
+],
+[
+"new_breakdown",
+"2026-11-30T17:45",
+"sav@brevane-fc.fr",
+"Panne",
+"Bonjour, la porte de la vitrine pâtisesrie ferme mal Kevin Giraud"
+],
+[
+"quote_chase_threat",
+"2026-11-26T14:41",
+"devis@brevane-fc.fr",
+"RE: demande de devis",
+"Bonjour, sans retour de votre part d'ici vendredi on part avec un concurrent."
+]
+],
+"calls_nov": [
+3097,
+398
+]
+}

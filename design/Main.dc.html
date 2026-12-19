@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Thermos · Finance · Direction Graphite</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EDEAE3}
+.n{font-family:'Geist Mono',monospace;font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+.tab{position:relative;padding:9px 14px 11px;font-size:13px;color:#6B6862;border:0;background:none;font-family:inherit;cursor:pointer;border-radius:10px 10px 0 0}
+.tab:hover{color:#1C1B19}
+.tab.on{background:#FBFAF7;color:#1C1B19;font-weight:500}
+.tab.on::before,.tab.on::after{content:"";position:absolute;bottom:0;width:12px;height:12px;background:radial-gradient(circle at 0 0,transparent 11.5px,#FBFAF7 12px)}
+.tab.on::before{left:-12px;background:radial-gradient(circle at 0 0,transparent 11.5px,#FBFAF7 12px)}
+.tab.on::after{right:-12px;background:radial-gradient(circle at 100% 0,transparent 11.5px,#FBFAF7 12px)}
+.seg{border:0;background:none;font:inherit;font-size:12.5px;padding:6px 11px;border-radius:7px;color:#6B6862;cursor:pointer}
+.seg.on{background:#FBFAF7;color:#1C1B19;box-shadow:0 0 0 1px rgba(28,27,25,.08),0 1px 2px rgba(28,27,25,.06)}
+.nav{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;font-size:13.5px;color:#4A4843;text-decoration:none}
+.nav:hover{background:rgba(28,27,25,.05)}
+.btn{font:inherit;font-size:12.5px;border-radius:7px;padding:6px 11px;cursor:pointer;border:1px solid rgba(28,27,25,.14);background:#FBFAF7;color:#1C1B19}
+.btn.p{background:#1C1B19;color:#FBFAF7;border-color:#1C1B19}
+.btn:hover{border-color:rgba(28,27,25,.35)}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t th,.t td{border-bottom:1px solid rgba(28,27,25,.07);padding:9px 0;font-size:13px;text-align:left;font-weight:400}
+.t thead th{font-size:11.5px;color:#8A867E;padding-top:0}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+@media (prefers-reduced-motion:no-preference){.fade{animation:f .5s ease both}@keyframes f{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:1080px;font-family:Geist,system-ui,sans-serif;color:#1C1B19;background:#EDEAE3">
+
+<aside style="flex:0 0 228px;padding:16px 12px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box">
+  <div style="display:flex;align-items:center;gap:10px;padding:4px 8px">
+    <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7FA7C9"/><stop offset="1" stop-color="#D98A2B"/></linearGradient></defs><circle cx="11" cy="11" r="9" fill="none" stroke="url(#g)" stroke-width="3"/><circle cx="11" cy="11" r="3" fill="#1C1B19"/></svg>
+    <div style="display:flex;flex-direction:column"><strong style="font-size:14px;font-weight:600;letter-spacing:-0.01em">Thermos</strong><span style="font-size:11.5px;color:#8A867E">Brévane Froid &amp; Cuisine</span></div>
+  </div>
+  <button style="font:inherit;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;border:1px solid rgba(28,27,25,.1);background:#F4F2ED;color:#6B6862;font-size:12.5px;cursor:pointer">Rechercher, agir… <span class="n" style="font-size:11px;border:1px solid rgba(28,27,25,.15);border-radius:4px;padding:1px 5px">⌘K</span></button>
+  <nav style="display:flex;flex-direction:column;gap:2px" aria-label="Départements">
+    <a class="nav" href="#" style="background:#FBFAF7;color:#1C1B19;font-weight:500;box-shadow:0 0 0 1px rgba(28,27,25,.07)"><span style="width:8px;height:8px;border-radius:50%;background:#D98A2B"></span>Finance<span class="n" style="margin-left:auto;font-size:11px;color:#B0611A">4</span></a>
+    <a class="nav" href="#"><span style="width:8px;height:8px;border-radius:50%;background:#7FA7C9"></span>Clients &amp; contrats</a>
+    <a class="nav" href="#"><span style="width:8px;height:8px;border-radius:50%;background:#8BA68A"></span>Opérations</a>
+    <a class="nav" href="#"><span style="width:8px;height:8px;border-radius:50%;background:#B79BC4"></span>Équipes</a>
+    <a class="nav" href="#"><span style="width:8px;height:8px;border-radius:50%;background:#C9A86A"></span>Communications</a>
+  </nav>
+  <div style="margin-top:auto;padding:12px 10px;border-top:1px solid rgba(28,27,25,.08);font-size:12px;color:#6B6862;line-height:1.5">Données Sage, EBP, Sellsy, appli terrain<br>arrêtées au <span class="n">01/12/2026</span></div>
+</aside>
+
+<main style="flex:999 1 900px;min-width:0;display:flex;flex-direction:column;padding:10px 12px 12px 0">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-left:12px">
+    <div role="tablist" style="display:flex;gap:2px;flex-wrap:wrap">
+      <button class="tab on" role="tab" aria-selected="true">Vue d'ensemble</button>
+      <button class="tab" role="tab">Facturation</button>
+      <button class="tab" role="tab">Recouvrement</button>
+      <button class="tab" role="tab">Fuites</button>
+      <button class="tab" role="tab">Garanties</button>
+      <button class="tab" role="tab">Activité d'Octave</button>
+      <button class="tab" role="tab">Récupéré</button>
+    </div>
+    <div style="display:flex;gap:2px;padding:3px;background:#E3DFD7;border-radius:9px;margin-bottom:6px" role="group" aria-label="Périmètre">
+      <sc-for list="{{sites}}" as="s" hint-placeholder-count="3"><button class="{{s.cls}}" onClick="{{s.pick}}">{{s.label}}</button></sc-for>
+    </div>
+  </div>
+
+  <div style="flex:1;background:#FBFAF7;border-radius:14px;box-shadow:0 1px 0 rgba(28,27,25,.04),0 12px 40px -24px rgba(28,27,25,.25);display:flex;flex-wrap:wrap;overflow:hidden">
+    <section style="flex:999 1 620px;min-width:0;padding:28px 32px 32px;display:flex;flex-direction:column;gap:28px;box-sizing:border-box">
+      <div class="fade" style="display:flex;flex-direction:column;gap:10px">
+        <div style="font-size:12.5px;color:#8A867E">Mardi 1 décembre · {{d.scope}}</div>
+        <p style="margin:0;font-size:24px;line-height:1.35;letter-spacing:-0.02em;font-weight:500;max-width:760px">Vos clients vous doivent <span class="n" style="font-size:23px">{{d.unpaid}}</span>. <span style="color:#B0611A"><span class="n" style="font-size:23px">{{d.overdue}}</span> sont échus</span>, dont <span class="n" style="font-size:23px;color:#A3361F">{{d.p180}}</span> depuis plus de six mois.</p>
+        <div style="display:flex;gap:28px;flex-wrap:wrap;font-size:12.5px;color:#6B6862">
+          <span>Trésorerie <span class="n" style="color:#1C1B19">310 000 €</span> · découvert <span class="n" style="color:#1C1B19">0 €</span> (non renouvelé)</span>
+          <span><span class="n" style="color:#1C1B19">{{d.nInv}}</span> factures impayées</span>
+          <span>Objectif du plan : <span class="n" style="color:#1C1B19">+1 M€/an</span> avant le 30/06/2027</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:#8A867E"><span>Ancienneté des créances · TTC</span><span>du plus frais au plus chaud</span></div>
+        <div style="display:flex;height:14px;border-radius:4px;overflow:hidden;gap:2px" role="img" aria-label="Répartition des créances par ancienneté">
+          <sc-for list="{{d.aging}}" as="a" hint-placeholder-count="6"><div style="width:{{a.w}};background:{{a.c}}"></div></sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px">
+          <sc-for list="{{d.aging}}" as="a" hint-placeholder-count="6"><div style="display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:#6B6862;border-top:2px solid {{a.c}};padding-top:6px"><span>{{a.l}}</span><span class="n" style="font-size:12.5px;color:#1C1B19">{{a.v}}</span></div></sc-for>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px"><h2 style="margin:0;font-size:14px;font-weight:600">À décider aujourd'hui</h2><span style="font-size:12px;color:#8A867E">préparé par Octave · rien ne part sans votre accord</span></div>
+        <sc-for list="{{d.decisions}}" as="x" hint-placeholder-count="4">
+          <div style="display:flex;flex-direction:column;border-top:1px solid rgba(28,27,25,.08);padding:12px 0">
+            <div style="display:flex;align-items:center;gap:14px">
+              <span style="width:3px;align-self:stretch;border-radius:2px;background:{{x.c}}"></span>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="font-size:13.5px;font-weight:500">{{x.t}}</span><span style="font-size:12.5px;color:#6B6862">{{x.s}}</span></div>
+              <span class="n" style="font-size:14px;min-width:110px;text-align:right">{{x.v}}</span>
+              <button class="btn" onClick="{{x.open}}">Preuves</button>
+              <button class="{{x.bcls}}" onClick="{{x.ok}}">{{x.blabel}}</button>
+            </div>
+            <sc-if value="{{x.isOpen}}" hint-placeholder-val="{{ false }}"><div style="margin:10px 0 0 17px;padding:10px 12px;background:#F4F2ED;border-radius:8px;font-size:12.5px;line-height:1.55;color:#4A4843">{{x.ev}}</div></sc-if>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <h2 style="margin:0;font-size:14px;font-weight:600">Débiteurs les plus exposés</h2>
+        <table class="t">
+          <thead><tr><th scope="col" style="width:46%">Client</th><th scope="col" style="width:18%;text-align:right">Échu TTC</th><th scope="col" style="width:18%;text-align:right">Retard max.</th><th scope="col" style="width:18%;text-align:right">Relances</th></tr></thead>
+          <tbody>
+            <sc-for list="{{d.top}}" as="r" hint-placeholder-count="5"><tr><th scope="row" style="font-weight:500">{{r.nom}}</th><td class="n" style="text-align:right">{{r.du}}</td><td class="n" style="text-align:right;color:{{r.rc}}">{{r.retard}}</td><td class="n" style="text-align:right">{{r.rel}}</td></tr></sc-for>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside aria-label="Octave, compagnon Finance" style="flex:1 1 340px;max-width:380px;border-left:1px solid rgba(28,27,25,.07);background:#F6F4EF;padding:24px 22px;display:flex;flex-direction:column;gap:20px;box-sizing:border-box">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:36px;height:36px;border-radius:11px;background:conic-gradient(from 200deg,#7FA7C9,#E9E4DA,#D98A2B,#7FA7C9);display:flex;align-items:center;justify-content:center"><div style="width:14px;height:14px;border-radius:50%;background:#1C1B19;box-shadow:0 0 0 3px #F6F4EF"></div></div>
+        <div style="display:flex;flex-direction:column"><strong style="font-size:14px;font-weight:600">Octave</strong><span style="font-size:12px;color:#6B6862">Compagnon Finance · rigoureux, cite ses sources</span></div>
+      </div>
+      <div style="font-size:12.5px;color:#4A4843;line-height:1.55">J'ai rapproché <span class="n">41 324</span> factures, <span class="n">54 219</span> interventions et <span class="n">37 462</span> courriels des deux agences. Voici ce qui ne va pas.</div>
+      <sc-for list="{{d.findings}}" as="f" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:14px;border-top:1px solid rgba(28,27,25,.08)">
+          <div style="display:flex;justify-content:space-between;gap:10px"><span style="font-size:13px;font-weight:500">{{f.t}}</span><span class="n" style="font-size:12.5px;color:#B0611A;white-space:nowrap">{{f.v}}</span></div>
+          <span style="font-size:12.5px;color:#4A4843;line-height:1.5">{{f.s}}</span>
+          <span class="n" style="font-size:11px;color:#8A867E">{{f.src}}</span>
+        </div>
+      </sc-for>
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:10px;background:#FBFAF7;box-shadow:0 0 0 1px rgba(28,27,25,.07)">
+        <span style="font-size:12px;color:#6B6862">Suivi des récupérations</span>
+        <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>En jeu (hors avoirs)</span><span class="n">{{d.ident}}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>Actions approuvées</span><span class="n">{{approved}}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:500"><span>Réellement encaissé</span><span class="n">0 €</span></div>
+        <span style="font-size:11.5px;color:#8A867E;line-height:1.45">Un montant n'est compté qu'une fois le paiement rapproché dans Sage ou EBP.</span>
+      </div>
+    </aside>
+  </div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={site:'ALL',open:null,ok:{}};}
+  renderVals(){
+    const C=['#9DBAD3','#C9D3D6','#E6C79A','#DFA25A','#CF7A3A','#A3361F'];
+    const L=['Non échu','0–30 j','31–60 j','61–90 j','91–180 j','+180 j'];
+    const mk=(v,w)=>v.map((x,i)=>({l:L[i],v:x,w:w[i]+'%',c:C[i]}));
+    const D={
+      ALL:{scope:'Consolidé Paris + Lyon',unpaid:'3 440 530 €',overdue:'1 935 921 €',p180:'714 823 €',nInv:'3 772',ident:'595 609 €',avo:['625 factures sur 12 mois facturent un déplacement ou une main-d’œuvre couverts par le contrat.','94 750 €'],gar:['2 réclamations garantie expirent aujourd’hui','Kalda RESIS-KAL-100 (INT-IDF-2026-19110) · Polarys VEVAP-POL-135 (INT-IDF-2026-18971)','274 € + 130 €'],
+        aging:mk(['1 504 609 €','646 756 €','325 833 €','90 326 €','158 183 €','714 823 €'],[43.7,18.8,9.5,2.6,4.6,20.8]),
+        relance:['692 factures échues depuis plus de 30 jours n’ont reçu aucune relance','535 145 €'],
+        fact:['284 interventions terminées pas encore facturées','60 060 €'],
+        top:[['Maison Doré Nord 29','67 520 €','575 j',4],['Primeur Express Bis 92','58 438 €','32 j',0],['Hôtel Le Victoria Gare 34','52 838 €','516 j',4],['Snack Crêpes & Co Sud 44','41 860 €','3 j',1],['Épicerie des Quatre Saisons Gare 20','40 093 €','549 j',4]]},
+      IDF:{scope:'Paris · Gennevilliers',unpaid:'2 754 877 €',overdue:'1 515 223 €',p180:'526 844 €',nInv:'2 875',ident:'433 330 €',avo:['190 factures sur 12 mois facturent un déplacement ou une main-d’œuvre couverts par le contrat.','29 840 €'],gar:['2 réclamations garantie expirent aujourd’hui','Kalda RESIS-KAL-100 (INT-IDF-2026-19110) · Polarys VEVAP-POL-135 (INT-IDF-2026-18971)','274 € + 130 €'],
+        aging:mk(['1 239 655 €','575 485 €','256 337 €','61 351 €','95 206 €','526 844 €'],[45.0,20.9,9.3,2.2,3.5,19.1]),
+        relance:['504 factures échues depuis plus de 30 jours n’ont reçu aucune relance','408 982 €'],
+        fact:['97 interventions terminées pas encore facturées','23 944 €'],
+        top:[['Maison Doré Nord 29','67 520 €','575 j',4],['Primeur Express Bis 92','58 438 €','32 j',0],['Snack Crêpes & Co Sud 44','41 860 €','3 j',1],['Épicerie des Quatre Saisons Gare 20','40 093 €','549 j',4],['Café Le Royal Sud 70','30 476 €','11 j',1]]},
+      LYO:{scope:'Lyon · Vénissieux',unpaid:'685 654 €',overdue:'420 700 €',p180:'187 979 €',nInv:'897',ident:'162 588 €',avo:['435 factures sur 12 mois facturent un déplacement ou une main-d’œuvre couverts par le contrat.','64 910 €'],gar:['1 réclamation garantie expire le 20/12','Inoxa REGUL-INO-100 (LY26-5930) · formulaire distributeur','244 € + 65 €'],
+        aging:mk(['264 954 €','71 271 €','69 497 €','28 975 €','62 978 €','187 979 €'],[38.6,10.4,10.1,4.2,9.2,27.4]),
+        relance:['188 factures échues depuis plus de 30 jours n’ont reçu aucune relance','126 163 €'],
+        fact:['187 interventions terminées pas encore facturées','36 116 €'],
+        top:[['Hôtel Le Victoria Gare 34','52 838 €','516 j',4],['Le Sushi Zen Nord 23','40 039 €','583 j',4],['Épicerie des Quatre Saisons Gare 83','22 648 €','417 j',4],['L’Atelier Bouchon Sud 64','16 341 €','331 j',0],['Marché Fraîcheur II 65','16 193 €','575 j',4]]}
+    };
+    const s=this.state.site, d=D[s];
+    const dec=[
+      {id:'fact',t:d.fact[0],s:'Au-delà de 6 semaines, une intervention n’est plus jamais facturée (règle de clôture).',v:d.fact[1],c:'#A3361F',ev:'Source : rapports terminés sans facture liée dans Sage / EBP, intervention de moins de 6 semaines au 01/12. Lyon : bons papier saisis en moyenne 8 jours après l’intervention.'},
+      {id:'rel',t:d.relance[0],s:'Octave propose une séquence de relance par courriel, adaptée au montant.',v:d.relance[1],c:'#CF7A3A',ev:'Source : factures impayées, échéance dépassée de plus de 30 jours, champ « relances » = 0. Les factures avec 0 relance sont payées en moyenne 50 jours en retard.'},
+      {id:'gar',t:d.gar[0],s:d.gar[1],v:d.gar[2],c:'#DFA25A',ev:'Pièce remplacée sur un équipement encore sous garantie constructeur. Délai de réclamation : 60 jours. Avoir = prix d’achat de la pièce + forfait main-d’œuvre de 65 €.'},
+      {id:'avo',t:'Clients sous contrat facturés à tort',s:d.avo[0],v:d.avo[1],c:'#9DBAD3',ev:'Source : factures Sage / EBP croisées avec le registre des contrats (Confort, Premium). Ces erreurs alimentent les litiges « je suis sous contrat » traités chaque semaine par le recouvrement.'}
+    ].map(x=>{const op=this.state.open===x.id, ok=!!this.state.ok[x.id];return {...x,isOpen:op,open:()=>this.setState({open:op?null:x.id}),
+      ok:()=>this.setState({ok:{...this.state.ok,[x.id]:!ok}}),bcls:ok?'btn':'btn p',blabel:ok?'Approuvé':'Approuver'};});
+    const nOk=Object.values(this.state.ok).filter(Boolean).length;
+    const findings=[
+      {t:'Lyon facture mal ce qu’elle fait',v:'≈ 125 k€/an',s:'8 % des interventions facturables de Lyon ne sont jamais facturées, et des pièces posées manquent sur les factures. À Paris, l’appli terrain a fait passer cette perte de 230 k€ à 27 k€ par an.',src:'factures_lyon_ebp · interventions_lyon'},
+      {t:'Les petites factures ne sont jamais relancées',v:d.relance[1],s:'Ce ne sont pas les chaînes qui retardent les paiements : les indépendants concentrent l’essentiel des créances de plus de 180 jours.',src:'factures_idf_sage · factures_lyon_ebp'},
+      {t:'Garanties : moins que redouté',v:'≈ 20 k€/an',s:'79 réclamations déposées sur 281 éligibles. Les marques à formulaire PDF sont oubliées (Inoxa 9 %).',src:'garanties_constructeur · pieces_utilisees'}
+    ];
+    return {d:{...d,decisions:dec,findings,top:d.top.map(r=>({nom:r[0],du:r[1],retard:r[2],rel:r[3],rc:parseInt(r[2])>180?'#A3361F':'#1C1B19'}))},
+      approved:nOk+' sur 4',
+      sites:[['ALL','Consolidé'],['IDF','Paris'],['LYO','Lyon']].map(([k,l])=>({label:l,cls:k===s?'seg on':'seg',pick:()=>this.setState({site:k,open:null})}))};
+  }
+}
+</script>
+</body>
+</html>
