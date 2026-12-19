@@ -14,3 +14,8 @@ node_modules/
 dist/
 .next/
 *.zip
+
+/audit/*.csv
+/audit/results.txt
+/app/public/snapshot.bin
+/backend/audit.json
