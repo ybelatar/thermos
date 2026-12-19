@@ -4,7 +4,7 @@ Thermos helps the Paris and Lyon teams check an invoice, prepare a follow-up or 
 
 The French interface follows [Calme](design/README.md). Each of the five departments opens on **À décider**. **À valider** holds editable drafts. **Confié aux agents** controls which rule-based checks appear first. No email, payment or operational change leaves the browser. Notes, approvals and review flags are local to the current browser and origin.
 
-**Live app:** [thermos-wine.vercel.app](https://thermos-wine.vercel.app)
+**Live app:** [brevane-os-three.vercel.app](https://brevane-os-three.vercel.app)
 
 ## Run locally
 
